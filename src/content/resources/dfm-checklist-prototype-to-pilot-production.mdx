@@ -1,0 +1,38 @@
+---
+title: "From Working Prototype to Pilot Production: A Practical DFM Checklist"
+excerpt: "How to eliminate assembly bottlenecks, component sourcing surprises, and yield issues before handing your hardware files to a PCBA factory."
+category: "Hardware Development"
+date: "2026-03-22"
+thumbnail: "/images/project-power.jpg"
+thumbnailAlt: "High-density power electronics PCB with heavy copper traces and matte-black heatsink"
+author: "Cirvix Labs Engineering"
+---
+
+Getting a single prototype to power up on an engineering bench is an exciting milestone—but it is only halfway to a manufacturable product. The transition from **engineering prototype (EVT/DVT)** to **pilot production (PVT)** is where small oversights multiply into costly factory holds.
+
+Below is the structured Design for Manufacturing (DFM) and Design for Assembly (DFA) review we recommend before releasing files for pilot builds.
+
+## 1. BOM Scrubbing & Supply-Chain Hardening
+
+- Confirm every part number is **Active** (not NRND or EOL) across at least two authorized distributors.
+- Pre-qualify pin-compatible alternates for critical passive components, regulators, and connectors.
+- Standardize passive values and package sizes (e.g., consolidating unnecessary resistor tolerances) to reduce pick-and-place feeder setup charges.
+
+## 2. Footprint & Assembly Hygiene
+
+- Verify **IPC-7351 compliant land patterns** and ensure silkscreen polarity markers, Pin-1 dots, and reference designators remain visible *after* parts are soldered.
+- Avoid placing tall electrolytic capacitors or connectors directly adjacent to fine-pitch QFN/BGA packages where they obstruct solder inspection or rework.
+- Maintain uniform component orientation where feasible to streamline automated optical inspection (AOI).
+
+## 3. Panelization, Fiducials & Mechanical Clearances
+
+- Include at least three **global fiducial marks** on panel rails and local fiducials beside fine-pitch ICs.
+- Keep ceramic capacitors (MLCCs) safely clear of V-score and tab-route edges so depaneling flex stress does not crack solder joints or capacitor bodies.
+- Validate 3D STEP assemblies against the final enclosure with real connector cable-bend radii included.
+
+## 4. Testability & Programming Access
+
+- Route SWD/JTAG programming signals, UART debug lines, and key power rails to accessible test pads or a dedicated tag-connect footprint.
+- Document a concise **First-Article Inspection (FAI)** and board bring-up checklist so assembly partners can catch defects before shipping full batches.
+
+Designing with the factory floor in mind from the start turns pilot production from a stressful scramble into a predictable engineering handoff.
