@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
 import { PageHero } from "@/components/PageHero";
-import { Crosshair } from "@/components/SectionFrame";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -24,11 +23,9 @@ export default function TermsPage() {
         description="Terms governing access to the Cirvix Labs website, technical publications, and project enquiry channels."
       />
 
-      <section className="border-b border-[#292E35] bg-[#0B0D10]">
+      <section className="bg-[#10141A]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative border-x border-[#292E35]/60 px-5 py-16 sm:px-10 md:py-24">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" />
+          <div className="py-16 md:py-24">
 
             <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
               <div className="rounded-[3px] border border-[#FF873D]/40 bg-[#FF873D]/[0.06] p-4 text-xs text-[#F5F5F5]">

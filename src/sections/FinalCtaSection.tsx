@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { ActionButton } from "@/components/ActionButton";
-import { Crosshair, PillTag } from "@/components/SectionFrame";
+import { PillTag } from "@/components/SectionFrame";
 import { Reveal } from "@/components/Reveal";
 
 export function FinalCtaSection() {
@@ -29,9 +29,7 @@ export function FinalCtaSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="relative border-x border-[#292E35]/70 px-6 py-24 sm:px-10 md:py-32 lg:py-36">
-          <Crosshair className="absolute -top-[6px] -left-[6px]" accent />
-          <Crosshair className="absolute -top-[6px] -right-[6px]" accent />
+        <div className="py-24 md:py-32 lg:py-36">
 
           <Reveal className="max-w-3xl">
             <PillTag className="mb-7">INITIATE HARDWARE DEVELOPMENT</PillTag>

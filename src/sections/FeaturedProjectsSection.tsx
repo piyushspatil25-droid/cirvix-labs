@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, AlertCircle } from "lucide-react";
 import { projectsData } from "@/data/projects";
-import { Crosshair, SectionHeader } from "@/components/SectionFrame";
+import { SectionHeader } from "@/components/SectionFrame";
 import { ActionButton } from "@/components/ActionButton";
 import { Reveal } from "@/components/Reveal";
 
@@ -13,12 +13,10 @@ export function FeaturedProjectsSection() {
   return (
     <section
       aria-labelledby="featured-projects-heading"
-      className="relative border-b border-[#292E35] bg-[#0B0D10]"
+      className="relative bg-[#0B0D10]"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="relative border-x border-[#292E35]/60 px-5 py-20 sm:px-10 md:py-28 lg:py-36">
-          <Crosshair className="absolute -top-[6px] -left-[6px]" />
-          <Crosshair className="absolute -top-[6px] -right-[6px]" />
+        <div className="py-20 md:py-28 lg:py-32">
 
           <Reveal>
             <SectionHeader

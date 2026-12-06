@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { CornerDownRight } from "lucide-react";
 
 type ActionButtonVariant = "primary" | "secondary" | "light";
 type ActionButtonSize = "sm" | "md";
@@ -32,9 +31,7 @@ interface ButtonActionProps extends BaseProps {
 export type ActionButtonProps = LinkActionProps | ButtonActionProps;
 
 /**
- * Engineered split-box button inspired by technical industrial UI:
- * A square arrow-icon box paired beside a crisp uppercase label box,
- * with a directional arrow slide animation on hover.
+ * Clean single-piece engineered button used across all CTAs.
  */
 export function ActionButton({
   children,
@@ -47,42 +44,18 @@ export function ActionButton({
   const isPrimary = variant === "primary";
   const isLight = variant === "light";
 
-  const heightClass = size === "sm" ? "h-10 min-h-[40px]" : "h-12 min-h-[48px]";
-  const iconBoxSize = size === "sm" ? "w-10" : "w-12";
-  const labelPadding = size === "sm" ? "px-4 text-[11px]" : "px-5 text-xs";
+  const sizeClass =
+    size === "sm"
+      ? "h-10 min-h-[40px] px-5 text-[11px]"
+      : "h-12 min-h-[48px] px-6 text-xs";
 
-  const boxBase = isPrimary
-    ? "bg-[#FF873D] text-[#0B0D10] border border-[#FF873D] group-hover:bg-[#FF9A5C] group-hover:border-[#FF9A5C]"
+  const variantClass = isPrimary
+    ? "bg-[#FF873D] text-[#0B0D10] border border-[#FF873D] hover:bg-[#FF9A5C] hover:border-[#FF9A5C]"
     : isLight
-    ? "bg-[#F5F5F5] text-[#0B0D10] border border-[#F5F5F5] group-hover:bg-[#FF873D] group-hover:border-[#FF873D]"
-    : "bg-[#0B0D10]/70 text-[#F5F5F5] border border-[#292E35] group-hover:border-[#FF873D]/80 group-hover:text-[#F5F5F5]";
+    ? "bg-[#F5F5F5] text-[#0B0D10] border border-[#F5F5F5] hover:bg-[#FF873D] hover:border-[#FF873D]"
+    : "bg-[#0B0D10]/70 text-[#F5F5F5] border border-[#292E35] hover:border-[#FF873D]/80 hover:bg-[#151A22]";
 
-  const iconTint = isPrimary || isLight ? "text-[#0B0D10]" : "text-[#FF873D]";
-
-  const content = (
-    <>
-      <span
-        className={`relative flex ${iconBoxSize} ${heightClass} shrink-0 items-center justify-center overflow-hidden rounded-[3px] transition-colors duration-200 ${boxBase}`}
-        aria-hidden="true"
-      >
-        <CornerDownRight
-          className={`h-3.5 w-3.5 transition-all duration-200 ease-out group-hover:translate-x-8 group-hover:opacity-0 ${iconTint}`}
-          strokeWidth={2}
-        />
-        <CornerDownRight
-          className={`absolute h-3.5 w-3.5 -translate-x-8 opacity-0 transition-all duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 ${iconTint}`}
-          strokeWidth={2}
-        />
-      </span>
-      <span
-        className={`flex ${heightClass} items-center justify-center whitespace-nowrap rounded-[3px] font-medium uppercase tracking-[0.13em] transition-colors duration-200 ${labelPadding} ${boxBase}`}
-      >
-        {children}
-      </span>
-    </>
-  );
-
-  const wrapperClass = `group inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF873D] ${className}`;
+  const baseClass = `inline-flex items-center justify-center whitespace-nowrap rounded-[3px] font-medium uppercase tracking-[0.13em] transition-all duration-200 hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF873D] ${sizeClass} ${variantClass} ${className}`;
 
   if ("href" in rest && rest.href) {
     if (rest.external) {
@@ -93,9 +66,9 @@ export function ActionButton({
           rel="noopener noreferrer"
           aria-label={ariaLabel}
           onClick={rest.onClick}
-          className={wrapperClass}
+          className={baseClass}
         >
-          {content}
+          {children}
         </a>
       );
     }
@@ -104,9 +77,9 @@ export function ActionButton({
         href={rest.href}
         aria-label={ariaLabel}
         onClick={rest.onClick}
-        className={wrapperClass}
+        className={baseClass}
       >
-        {content}
+        {children}
       </Link>
     );
   }
@@ -117,9 +90,9 @@ export function ActionButton({
       disabled={rest.disabled}
       onClick={rest.onClick}
       aria-label={ariaLabel}
-      className={`${wrapperClass} cursor-pointer disabled:cursor-not-allowed disabled:opacity-50`}
+      className={`${baseClass} cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0`}
     >
-      {content}
+      {children}
     </button>
   );
 }

@@ -4,7 +4,6 @@ import React from "react";
 import { industriesData } from "@/data/industries";
 import { PageHero } from "@/components/PageHero";
 import { ActionButton } from "@/components/ActionButton";
-import { Crosshair } from "@/components/SectionFrame";
 import { Reveal } from "@/components/Reveal";
 import { FinalCtaSection } from "@/sections/FinalCtaSection";
 
@@ -35,11 +34,9 @@ export default function IndustriesPage() {
         ]}
       />
 
-      <section className="border-b border-[#292E35] bg-[#0B0D10]">
+      <section className="bg-[#10141A]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative border-x border-[#292E35]/60 px-5 py-16 sm:px-10 md:py-24">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" />
+          <div className="py-16 md:py-24">
 
             <div className="space-y-12">
               {industriesData.map((industry, idx) => (

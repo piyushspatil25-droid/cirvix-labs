@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, AlertCircle } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { ActionButton } from "@/components/ActionButton";
-import { Crosshair, PillTag } from "@/components/SectionFrame";
+import { PillTag } from "@/components/SectionFrame";
 import { FinalCtaSection } from "@/sections/FinalCtaSection";
 
 interface PageProps {
@@ -42,11 +42,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <article className="border-b border-[#292E35] bg-[#0B0D10] pt-20">
+      <article className="bg-[#0B0D10] pt-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative border-x border-[#292E35]/60 px-5 py-14 sm:px-10 md:py-20">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" accent />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" accent />
+          <div className="py-14 md:py-20">
 
             <Link
               href="/work"

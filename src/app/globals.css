@@ -3,8 +3,10 @@
 
 :root {
   --bg-primary: #0B0D10;
-  --bg-secondary: #14181E;
+  --bg-surface-alt: #10141A;
+  --bg-secondary: #151A22;
   --bg-elevated: #1A1F27;
+  --bg-footer: #080A0D;
   --accent: #FF873D;
   --accent-hover: #FF9A5C;
   --accent-muted: rgba(255, 135, 61, 0.14);

@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import React from "react";
 import { PageHero } from "@/components/PageHero";
-import { Crosshair, SectionHeader } from "@/components/SectionFrame";
+import { SectionHeader } from "@/components/SectionFrame";
 import { ActionButton } from "@/components/ActionButton";
 import { Reveal } from "@/components/Reveal";
+import { AboutSection } from "@/sections/AboutSection";
 import { FinalCtaSection } from "@/sections/FinalCtaSection";
 import { servicesData } from "@/data/services";
 import { processSteps } from "@/data/process";
+import { differentiatorsData } from "@/data/differentiators";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Cirvix Labs — our hardware engineering philosophy, integrated product development capabilities, and collaborative approach.",
+    "Engineering Ideas. Building Possibilities. Learn about Cirvix Labs — your Electronics Engineering & Product Development Partner for PCB Design, Embedded Systems, Electronics Development, and Hardware Prototyping.",
   alternates: { canonical: "/about" },
 };
 
@@ -42,74 +44,30 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="ABOUT CIRVIX LABS • HARDWARE ENGINEERING"
+        eyebrow="ABOUT CIRVIX LABS • ELECTRONICS ENGINEERING & PRODUCT DEVELOPMENT PARTNER"
         title={
           <>
-            BUILT FOR <span className="text-[#FF873D]">REAL HARDWARE.</span>
+            ENGINEERING IDEAS.{" "}
+            <span className="text-[#FF873D]">BUILDING POSSIBILITIES.</span>
           </>
         }
-        description="Cirvix Labs is a hardware engineering and product development company dedicated to transforming technical concepts into reliable, manufacturable electronic systems."
+        description="Good ideas deserve great engineering. We partner with startups, businesses, and innovators to bridge the gap between concepts and functional hardware products."
         meta={[
-          { label: "POSITIONING", value: "Hardware & Product Dev" },
+          { label: "POSITIONING", value: "Engineering Partner" },
+          { label: "CORE FOCUS", value: "PCB • Embedded • Proto" },
           { label: "FOUNDED", value: "[TO BE CONFIRMED]" },
-          { label: "HEADQUARTERS", value: "[TO BE CONFIRMED]" },
-          { label: "DISCIPLINE", value: "Concept to Production" },
+          { label: "DISCIPLINE", value: "Concept to Creation" },
         ]}
       />
 
-      {/* About & Our Story */}
-      <section className="border-b border-[#292E35] bg-[#0B0D10]">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative border-x border-[#292E35]/60 px-5 py-20 sm:px-10 md:py-28">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" />
-
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-              <Reveal className="lg:col-span-5">
-                <p className="tech-label text-[#FF873D]">OUR STORY</p>
-                <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl">
-                  Bridging the Gap Between Early Idea and Engineered Product.
-                </h2>
-              </Reveal>
-
-              <Reveal delay={0.08} className="space-y-5 text-base leading-relaxed text-[#A1A7B0] lg:col-span-7">
-                <p>
-                  Building physical electronic products requires more than
-                  drawing a circuit board or flashing sample firmware. Teams
-                  frequently stall in the handoff between schematic capture,
-                  multilayer PCB layout, embedded software, functional
-                  prototyping, and manufacturing preparation.
-                </p>
-                <p>
-                  Cirvix Labs was established to bring these disciplines under a
-                  single engineering-first workflow—partnering with hardware
-                  startups, industrial organizations, robotics teams, research
-                  labs, and independent innovators to build hardware that holds
-                  up in the real world.
-                </p>
-                <p className="rounded-[3px] border border-[#292E35] bg-[#14181E] p-4 text-sm text-[#A1A7B0]">
-                  <span className="tech-label text-[11px] text-[#FF873D]">
-                    COMPANY BACKGROUND — [TO BE CONFIRMED]
-                  </span>
-                  <span className="mt-2 block">
-                    Add founding team bios, company registration details, lab
-                    location, and verified milestones here once finalized.
-                  </span>
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Official About Cirvix Labs Section */}
+      <AboutSection variant="page" />
 
       {/* Vision & Mission */}
-      <section className="border-b border-[#292E35] bg-[#0B0D10]">
+      <section className="bg-[#0B0D10]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative grid grid-cols-1 border-x border-[#292E35]/60 md:grid-cols-2">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" />
-
-            <Reveal className="border-b border-[#292E35] p-8 sm:p-12 md:border-r md:border-b-0">
+          <div className="grid grid-cols-1 gap-6 py-16 md:grid-cols-2 md:py-24">
+            <Reveal className="tech-card p-8 sm:p-10">
               <p className="tech-label text-[#FF873D]">01 / VISION</p>
               <h2 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
                 A Trusted Partner for Next-Generation Hardware.
@@ -121,7 +79,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.08} className="p-8 sm:p-12">
+            <Reveal delay={0.08} className="tech-card p-8 sm:p-10">
               <p className="tech-label text-[#FF873D]">02 / MISSION</p>
               <h2 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
                 Deliver Disciplined Engineering From Concept to Creation.
@@ -137,52 +95,81 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Engineering Philosophy */}
-      <section className="tech-grid-bg border-b border-[#292E35] bg-[#0B0D10]">
+      {/* Why Cirvix Labs & Engineering Philosophy */}
+      <section className="bg-[#10141A]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative border-x border-[#292E35]/60 bg-[#0B0D10]/88 px-5 py-20 sm:px-10 md:py-28">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" />
-
+          <div className="py-20 md:py-28">
             <Reveal>
               <SectionHeader
-                eyebrow="ENGINEERING PHILOSOPHY"
+                eyebrow="WHY CIRVIX LABS • PRINCIPLES"
                 title={
                   <>
-                    How We Think About{" "}
-                    <span className="text-[#FF873D]">Hardware.</span>
+                    More Than Just Engineering.{" "}
+                    <span className="text-[#FF873D]">
+                      We Build Possibilities.
+                    </span>
                   </>
                 }
               />
             </Reveal>
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {philosophyPoints.map((point, index) => (
+              {differentiatorsData.map((point, index) => (
                 <Reveal key={point.number} delay={index * 0.06}>
-                  <div className="tech-card h-full p-7">
-                    <span className="tech-label text-[#FF873D]">
+                  <div className="tech-card h-full p-7 sm:p-8">
+                    <span className="font-display text-3xl font-bold tracking-[-0.04em] text-[#FF873D]">
                       {point.number}
                     </span>
                     <h3 className="mt-4 font-display text-xl font-semibold text-[#F5F5F5]">
                       {point.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
-                      {point.body}
+                      {point.description}
+                    </p>
+                    <p className="mt-4 border-t border-[#292E35]/70 pt-3.5 text-xs text-[#6E7682]">
+                      {point.detail}
                     </p>
                   </div>
                 </Reveal>
               ))}
+            </div>
+
+            <div className="mt-16">
+              <Reveal>
+                <p className="tech-label text-[#FF873D]">
+                  ENGINEERING PHILOSOPHY
+                </p>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
+                  How We Think About Hardware.
+                </h3>
+              </Reveal>
+
+              <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+                {philosophyPoints.map((point, index) => (
+                  <Reveal key={point.number} delay={index * 0.05}>
+                    <div className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6">
+                      <span className="tech-label text-[11px] text-[#FF873D]">
+                        {point.number}
+                      </span>
+                      <h4 className="mt-3 font-display text-lg font-semibold text-[#F5F5F5]">
+                        {point.title}
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-[#A1A7B0]">
+                        {point.body}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Capabilities & Our Approach */}
-      <section className="border-b border-[#292E35] bg-[#0B0D10]">
+      <section className="bg-[#0B0D10]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative border-x border-[#292E35]/60 px-5 py-20 sm:px-10 md:py-28">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" />
+          <div className="py-20 md:py-28">
 
             <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
               <Reveal className="lg:col-span-6">

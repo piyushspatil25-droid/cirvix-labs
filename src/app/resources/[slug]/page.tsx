@@ -6,7 +6,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import { getAllResources, getResourceBySlug } from "@/lib/resources";
-import { Crosshair, PillTag } from "@/components/SectionFrame";
+import { PillTag } from "@/components/SectionFrame";
 import { ActionButton } from "@/components/ActionButton";
 import { FinalCtaSection } from "@/sections/FinalCtaSection";
 
@@ -51,11 +51,9 @@ export default async function ResourceArticlePage({ params }: PageProps) {
 
   return (
     <>
-      <article className="border-b border-[#292E35] bg-[#0B0D10] pt-20">
+      <article className="bg-[#0B0D10] pt-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="relative border-x border-[#292E35]/60 px-5 py-14 sm:px-10 md:py-20">
-            <Crosshair className="absolute -top-[6px] -left-[6px]" accent />
-            <Crosshair className="absolute -top-[6px] -right-[6px]" accent />
+          <div className="py-14 md:py-20">
 
             <div className="mx-auto max-w-3xl">
               <Link

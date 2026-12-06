@@ -1,18 +1,16 @@
 import React from "react";
 import { differentiatorsData } from "@/data/differentiators";
-import { Crosshair, SectionHeader } from "@/components/SectionFrame";
+import { SectionHeader } from "@/components/SectionFrame";
 import { Reveal } from "@/components/Reveal";
 
 export function WhyCirvixSection() {
   return (
     <section
       aria-labelledby="why-cirvix-heading"
-      className="relative border-b border-[#292E35] bg-[#0B0D10]"
+      className="relative bg-[#0B0D10]"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="relative border-x border-[#292E35]/60 px-5 py-20 sm:px-10 md:py-28 lg:py-36">
-          <Crosshair className="absolute -top-[6px] -left-[6px]" />
-          <Crosshair className="absolute -top-[6px] -right-[6px]" />
+        <div className="py-20 md:py-28 lg:py-32">
 
           <Reveal>
             <SectionHeader
@@ -29,27 +27,14 @@ export function WhyCirvixSection() {
             />
           </Reveal>
 
-          {/* Clean 2x2 architectural grid with hairline dividers and central registration crosshair */}
-          <div className="relative mt-14 grid grid-cols-1 border border-[#292E35] bg-[#14181E]/60 md:grid-cols-2">
-            <Crosshair
-              accent
-              className="hidden md:block md:absolute md:top-1/2 md:left-1/2 md:z-10 md:-translate-x-1/2 md:-translate-y-1/2"
-            />
-
-            {differentiatorsData.map((item, idx) => {
-              const borderClasses = [
-                "border-b border-[#292E35] md:border-r",
-                "border-b border-[#292E35]",
-                "border-b border-[#292E35] md:border-b-0 md:border-r",
-                "",
-              ][idx];
-
-              return (
-                <Reveal
-                  key={item.number}
-                  delay={idx * 0.08}
-                  className={`group relative p-7 transition-colors duration-300 hover:bg-[#14181E] sm:p-10 ${borderClasses}`}
-                >
+          {/* Clean 2x2 grid */}
+          <div className="relative mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {differentiatorsData.map((item, idx) => (
+              <Reveal
+                key={item.number}
+                delay={idx * 0.08}
+                className="tech-card group relative p-7 sm:p-10"
+              >
                   <div className="flex items-start justify-between gap-4">
                     <span className="font-display text-4xl font-bold tracking-[-0.04em] text-[#292E35] transition-colors duration-300 group-hover:text-[#FF873D] sm:text-5xl">
                       {item.number}
@@ -69,8 +54,7 @@ export function WhyCirvixSection() {
                     {item.detail}
                   </p>
                 </Reveal>
-              );
-            })}
+            ))}
           </div>
         </div>
       </div>

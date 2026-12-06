@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { Linkedin, Instagram, Youtube, Mail, ArrowUpRight } from "lucide-react";
 import { CirvixLogo } from "./BrandLogo";
-import { Crosshair } from "./SectionFrame";
 import { siteConfig } from "@/data/site";
 import { servicesData } from "@/data/services";
 
@@ -10,12 +9,9 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-[#292E35] bg-[#0B0D10]">
-      {/* Subtle corner registration marks */}
+    <footer className="relative bg-[#080A0D]">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="relative border-x border-[#292E35]/60 px-6 py-16 sm:px-10 lg:py-20">
-          <Crosshair className="absolute -top-[6px] -left-[6px]" />
-          <Crosshair className="absolute -top-[6px] -right-[6px]" />
+        <div className="py-16 lg:py-20">
 
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-10">
             {/* Brand column */}

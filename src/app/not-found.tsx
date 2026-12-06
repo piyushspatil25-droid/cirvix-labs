@@ -4,7 +4,7 @@ import { PillTag } from "@/components/SectionFrame";
 
 export default function NotFound() {
   return (
-    <section className="tech-grid-bg flex min-h-[75vh] items-center justify-center border-b border-[#292E35] bg-[#0B0D10] px-5 pt-20">
+    <section className="flex min-h-[75vh] items-center justify-center bg-[#0B0D10] px-5 pt-20">
       <div className="max-w-lg rounded-[4px] border border-[#292E35] bg-[#14181E]/95 p-8 text-center sm:p-12">
         <PillTag className="mx-auto">ERROR 404 • ROUTE NOT FOUND</PillTag>
         <h1 className="mt-6 font-display text-4xl font-bold tracking-[-0.03em] text-[#F5F5F5]">

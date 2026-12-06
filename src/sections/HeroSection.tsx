@@ -2,8 +2,9 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useScroll,
@@ -11,18 +12,15 @@ import {
   useTransform,
 } from "framer-motion";
 import { ActionButton } from "@/components/ActionButton";
-import { Crosshair, PillTag } from "@/components/SectionFrame";
+import { PillTag } from "@/components/SectionFrame";
 import { HeroInteractiveCanvas } from "@/components/HeroInteractiveCanvas";
-import { servicesData } from "@/data/services";
 
-const heroCapabilities = servicesData.filter((s) => s.featuredOnHome);
-
-const capabilityImages: Record<string, string> = {
-  "pcb-design-development": "/images/hero-capability.jpg",
-  "embedded-systems-development": "/images/project-controller.jpg",
-  "hardware-prototyping": "/images/project-telemetry.jpg",
-  "manufacturing-support": "/images/project-power.jpg",
-};
+const disciplineLinks = [
+  { label: "PCB Design", href: "/services#pcb-design-development" },
+  { label: "Embedded Systems", href: "/services#embedded-systems-development" },
+  { label: "Electronics Development", href: "/services#electronics-engineering" },
+  { label: "Hardware Prototyping", href: "/services#hardware-prototyping" },
+] as const;
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -32,7 +30,6 @@ export function HeroSection() {
     y: number;
     startedAt: number;
   } | null>(null);
-  const [activeCapIndex, setActiveCapIndex] = useState(0);
 
   // Scroll parallax
   const { scrollYProgress } = useScroll({
@@ -53,7 +50,6 @@ export function HeroSection() {
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
     setPointer({ x: nx, y: ny, active: true });
-    // Subtle ±14px horizontal, ±10px vertical parallax shift
     rawMouseX.set((0.5 - nx) * 28);
     rawMouseY.set((0.5 - ny) * 20);
   };
@@ -75,17 +71,13 @@ export function HeroSection() {
     });
   };
 
-  const activeCap = heroCapabilities[activeCapIndex] ?? heroCapabilities[0];
-  const activeCapImage =
-    capabilityImages[activeCap.id] || "/images/hero-capability.jpg";
-
   return (
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={handleHeroClick}
-      className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-[#292E35] bg-[#0B0D10] pt-20"
+      className="relative flex min-h-[78vh] flex-col justify-between overflow-hidden bg-[#0B0D10] pt-20 pb-12"
     >
       {/* Full-bleed macro PCB background with scroll + cursor micro-parallax */}
       <motion.div
@@ -96,7 +88,10 @@ export function HeroSection() {
         }}
         className="pointer-events-none absolute -inset-4 z-0"
       >
-        <motion.div style={{ y: mouseParallaxY }} className="relative h-full w-full">
+        <motion.div
+          style={{ y: mouseParallaxY }}
+          className="relative h-full w-full"
+        >
           <Image
             src="/images/hero-pcb.jpg"
             alt="Macro dark printed circuit board with copper traces and precision hardware probe"
@@ -107,7 +102,7 @@ export function HeroSection() {
           />
         </motion.div>
 
-        {/* Multi-layer directional dark gradient overlay for crisp headline legibility */}
+        {/* Directional dark gradient scrim for crisp headline legibility */}
         <div
           className="absolute inset-0"
           style={{
@@ -119,7 +114,7 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(11,13,16,0.68) 0%, rgba(11,13,16,0.12) 32%, rgba(11,13,16,0.65) 75%, rgba(11,13,16,0.98) 100%)",
+              "linear-gradient(180deg, rgba(11,13,16,0.68) 0%, rgba(11,13,16,0.12) 32%, rgba(11,13,16,0.68) 78%, rgba(11,13,16,0.98) 100%)",
           }}
         />
       </motion.div>
@@ -127,13 +122,9 @@ export function HeroSection() {
       {/* Interactive PCB Trace Network, Electrical Pulses & Probe Hotspots */}
       <HeroInteractiveCanvas pointer={pointer} pulseEvent={pulseEvent} />
 
-      {/* Subtle architectural hairline frame */}
+      {/* Main Hero Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between px-5 sm:px-8">
-        {/* Main Hero Content */}
-        <div className="relative flex flex-1 flex-col justify-center border-x border-[#292E35]/65 px-5 py-16 sm:px-10 md:py-24 lg:py-28">
-          <Crosshair className="absolute -top-[6px] -left-[6px]" />
-          <Crosshair className="absolute -top-[6px] -right-[6px]" />
-
+        <div className="relative flex flex-1 flex-col justify-center py-14 md:py-20 lg:py-24">
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
@@ -158,9 +149,8 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-7 max-w-xl text-base leading-relaxed text-[#A1A7B0] sm:text-lg sm:leading-[1.65]">
-              We engineer the hardware that powers tomorrow. From PCB design and
-              embedded systems to prototyping and product development, we turn
-              ambitious ideas into engineered reality.
+              Electronics engineering and product development—from PCB design
+              and embedded systems to functional hardware prototyping.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3.5">
@@ -174,120 +164,31 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Armature-inspired Interactive Split Bottom Panel inside Hero */}
-        <div className="relative grid grid-cols-1 border-x border-t border-[#292E35]/80 bg-[#0B0D10]/85 backdrop-blur-md lg:grid-cols-12">
-          <Crosshair className="absolute -top-[6px] -left-[6px]" accent />
-          <Crosshair className="absolute -top-[6px] -right-[6px]" accent />
-
-          {/* Left: Interactive Featured Capability Switcher Card */}
-          <div className="flex flex-col justify-between gap-5 border-b border-[#292E35]/80 p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-b-0">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[3px] border border-[#292E35] bg-[#14181E] sm:h-32 sm:w-32">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeCap.id}
-                    initial={{ opacity: 0, scale: 1.06 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.25 }}
-                    className="relative h-full w-full"
-                  >
-                    <Image
-                      src={activeCapImage}
-                      alt={activeCap.title}
-                      fill
-                      sizes="128px"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeCap.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22 }}
-                  >
-                    <p className="tech-label text-[11px] text-[#FF873D]">
-                      CORE CAPABILITY • {activeCap.number}
-                    </p>
-                    <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F5F5] sm:text-2xl">
-                      {activeCap.title}
-                    </h2>
-                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#A1A7B0]">
-                      {activeCap.homeSummary}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  <ActionButton
-                    href={`/services#${activeCap.id}`}
-                    variant="secondary"
-                    size="sm"
-                  >
-                    Learn More
-                  </ActionButton>
-
-                  {/* 01 - 04 Interactive Capability Selector */}
-                  <div
-                    role="tablist"
-                    aria-label="Preview core hardware capabilities"
-                    className="flex items-center gap-1.5"
-                  >
-                    {heroCapabilities.map((cap, idx) => {
-                      const isSelected = idx === activeCapIndex;
-                      return (
-                        <button
-                          key={cap.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isSelected}
-                          aria-label={`Preview ${cap.title}`}
-                          onClick={() => setActiveCapIndex(idx)}
-                          className={`h-8 min-w-[34px] cursor-pointer rounded-[2px] border px-2 font-mono text-[11px] transition-colors ${
-                            isSelected
-                              ? "border-[#FF873D] bg-[#FF873D]/15 text-[#FF873D]"
-                              : "border-[#292E35] bg-[#14181E] text-[#6E7682] hover:border-[#A1A7B0]/50 hover:text-[#F5F5F5]"
-                          }`}
-                        >
-                          {cap.number}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* Slim Bottom Discipline Quick-Link Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#292E35]/70 bg-[#0F1318]/80 px-5 py-3.5 backdrop-blur-md">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {disciplineLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="tech-label inline-flex min-h-[32px] items-center gap-2 text-[11px] text-[#A1A7B0] transition-colors hover:text-[#FF873D]"
+              >
+                <span
+                  className="h-1 w-1 rounded-[1px] bg-[#FF873D]"
+                  aria-hidden="true"
+                />
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Right: Short Engineering Overview + CTA */}
-          <div className="relative flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
-            <Crosshair className="hidden lg:block lg:absolute lg:-top-[6px] lg:-left-[6px]" />
-            <div>
-              <p className="tech-label text-[11px] text-[#6E7682]">
-                INTEGRATED PRODUCT ENGINEERING
-              </p>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
-                Built for hardware startups, industrial companies, robotics
-                teams, and research innovators who require disciplined
-                electronics engineering from early proof-of-concept to
-                manufacturing readiness.
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <ActionButton href="/services" variant="light" size="sm">
-                Explore Services
-              </ActionButton>
-              <span className="tech-label text-[11px] text-[#6E7682]">
-                SCHEMATIC • FIRMWARE • PROTOTYPE
-              </span>
-            </div>
-          </div>
+          <Link
+            href="/services"
+            className="tech-label inline-flex min-h-[32px] items-center gap-1.5 text-[11px] text-[#F5F5F5] transition-colors hover:text-[#FF873D]"
+          >
+            All Services
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#FF873D]" />
+          </Link>
         </div>
       </div>
     </section>

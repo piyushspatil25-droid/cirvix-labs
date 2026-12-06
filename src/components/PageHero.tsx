@@ -1,5 +1,5 @@
 import React from "react";
-import { Crosshair, PillTag } from "./SectionFrame";
+import { PillTag } from "./SectionFrame";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -17,7 +17,7 @@ export function PageHero({
   action,
 }: PageHeroProps) {
   return (
-    <section className="tech-grid-bg relative border-b border-[#292E35] bg-[#0B0D10] pt-20">
+    <section className="relative bg-[#0B0D10] pt-20">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -26,9 +26,7 @@ export function PageHero({
         }}
       />
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="relative border-x border-[#292E35]/65 px-5 py-16 sm:px-10 md:py-24">
-          <Crosshair className="absolute -top-[6px] -left-[6px]" accent />
-          <Crosshair className="absolute -top-[6px] -right-[6px]" accent />
+        <div className="py-16 md:py-24">
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
