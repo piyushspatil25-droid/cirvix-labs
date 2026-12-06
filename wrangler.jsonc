@@ -16,6 +16,12 @@
       "service": "cirvix-labs"
     }
   ],
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "destination_address": "piyushspatil25@gmail.com"
+    }
+  ],
   "routes": [
     {
       "pattern": "cirvixlabs.in",
@@ -31,6 +37,6 @@
     "NEXT_PUBLIC_WHATSAPP_NUMBER": "919561014589",
     "NEXT_PUBLIC_WHATSAPP_PREFILL": "Hello Cirvix Labs, I'd like to discuss a hardware project with your team.",
     "CONTACT_FROM_EMAIL": "noreply@cirvixlabs.in",
-    "CONTACT_TO_EMAIL": "contact@cirvixlabs.in"
+    "CONTACT_TO_EMAIL": "piyushspatil25@gmail.com"
   }
 }

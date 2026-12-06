@@ -112,14 +112,14 @@ export async function POST(req: NextRequest) {
       };
     }
 
-    // 5. Deliver email via Resend HTTP API
+    // 5. Deliver email via Cloudflare native send_email (or Resend fallback)
     const delivery = await sendEnquiryEmail(parsed.data, attachment);
 
     return NextResponse.json({
       ok: true,
       message:
         delivery.provider === "dev-log"
-          ? "Your project enquiry has been validated and logged (configure RESEND_API_KEY to enable live email delivery)."
+          ? "Your project enquiry has been validated and logged locally (live email delivery runs automatically on Cloudflare Workers)."
           : "Thank you. Your project enquiry has been received by the Cirvix Labs engineering desk.",
       provider: delivery.provider,
     });
