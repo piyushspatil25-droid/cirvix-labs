@@ -4,6 +4,8 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-30",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -12,6 +14,16 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       "service": "cirvix-labs"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "cirvixlabs.in",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.cirvixlabs.in",
+      "custom_domain": true
     }
   ],
   "vars": {
