@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy for Cirvix Labs — how we collect, handle, and protect project enquiry information.",
+    "Privacy Policy for Cirvix Labs describing how enquiry information and uploaded files are handled.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -14,90 +14,79 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHero
-        eyebrow="LEGAL • DATA PROTECTION"
-        title={
-          <>
-            PRIVACY <span className="text-[#FF873D]">POLICY.</span>
-          </>
-        }
-        description="How Cirvix Labs collects, uses, and safeguards information submitted through our website and project enquiry forms."
+        eyebrow="LEGAL • PRIVACY"
+        title="Privacy Policy"
+        description="How Cirvix Labs collects, uses, and protects information submitted through our website and quotation enquiry forms."
       />
 
-      <section className="bg-[#10141A]">
+      <section className="bg-[#121619]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="py-16 md:py-24">
-
-            <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
-              <div className="rounded-[3px] border border-[#FF873D]/40 bg-[#FF873D]/[0.06] p-4 text-xs text-[#F5F5F5]">
-                <strong className="text-[#FF873D]">[TO BE CONFIRMED]:</strong>{" "}
-                Have legal counsel review this policy and update jurisdiction
-                details, registered legal entity address, and effective date
-                before public launch.
+            <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#A8B0B5] sm:text-base">
+              <div className="rounded-[3px] border border-[#C87945]/40 bg-[#171C20] p-4 text-xs text-[#F3F4F2]">
+                <strong className="text-[#C87945]">Draft for Review:</strong>{" "}
+                No legal entity registration number or street office address has
+                been added. Please review with legal counsel and confirm final
+                wording before formal publication.
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  1. Information We Collect
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                  1. Information Collected
                 </h2>
                 <p className="mt-3">
-                  When you submit a project enquiry on the Cirvix Labs website,
-                  we collect the information you voluntarily provide—including
-                  your full name, company or organization name, email address,
-                  contact number, selected service, project description, project
-                  stage, expected requirements, and any optional technical file
-                  attachment you choose to upload.
+                  When you submit a quotation or project enquiry on
+                  cirvixlabs.in, we collect the details you provide—such as your
+                  name, organisation, business email, phone number, enquiry
+                  type, project description, optional quantity, timeline, budget
+                  range, NDA preference, and any optional file attachment.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  2. How We Use Submitted Information
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                  2. Purpose of Processing
                 </h2>
                 <p className="mt-3">
-                  We use your information exclusively to evaluate your hardware
-                  engineering enquiry, communicate with you regarding potential
-                  project scope, and prepare technical proposals or NDA
-                  documentation. We do not sell, rent, or trade your contact
-                  details or project files to third parties.
+                  Submitted information is used solely to review your technical
+                  requirements, communicate with you regarding potential
+                  engineering or manufacturing scope, and coordinate mutual
+                  confidentiality agreements where requested. We do not sell or
+                  trade your contact information or project files.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  3. Confidentiality of Technical Files
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                  3. Technical Files &amp; Confidentiality
                 </h2>
                 <p className="mt-3">
-                  Files attached through the enquiry form are transmitted solely
-                  for initial technical review. For highly sensitive designs,
-                  please request a mutual Non-Disclosure Agreement (NDA) prior
-                  to sharing proprietary schematics, Gerber files, or firmware.
+                  Attachments uploaded through our enquiry form are used only
+                  for initial technical evaluation. For sensitive designs,
+                  please check the NDA request option before sharing proprietary
+                  schematics, Bills of Materials, or firmware.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  4. Analytics &amp; Cookies
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                  4. Contact
                 </h2>
                 <p className="mt-3">
-                  When enabled, this website uses Google Analytics 4 with IP
-                  anonymization to measure aggregate site performance and page
-                  traffic. You may disable cookies or analytics scripts through
-                  your browser preferences at any time.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  5. Contact Regarding Privacy
-                </h2>
-                <p className="mt-3">
-                  To request access to, correction of, or deletion of your
-                  submitted enquiry records, contact us at{" "}
+                  Cirvix Labs — {siteConfig.contact.location}. For privacy
+                  requests, contact{" "}
                   <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="text-[#FF873D] underline underline-offset-4"
+                    href={`mailto:${siteConfig.contact.officialEmail}`}
+                    className="text-[#C87945] underline underline-offset-4"
                   >
-                    {siteConfig.contact.email}
+                    {siteConfig.contact.officialEmail}
+                  </a>{" "}
+                  or{" "}
+                  <a
+                    href={`mailto:${siteConfig.contact.salesEmail}`}
+                    className="text-[#C87945] underline underline-offset-4"
+                  >
+                    {siteConfig.contact.salesEmail}
                   </a>
                   .
                 </p>

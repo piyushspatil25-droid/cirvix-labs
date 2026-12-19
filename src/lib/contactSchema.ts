@@ -1,11 +1,21 @@
 import { z } from "zod";
 
-export const PROJECT_STAGES = [
-  "Idea",
-  "Concept",
-  "Prototype",
-  "Pre-production",
-  "Existing product",
+export const ENQUIRY_TYPES = [
+  "PCB Design",
+  "Embedded Systems",
+  "Electronics & Control Systems",
+  "Product Development",
+  "Prototyping & Testing",
+  "Manufacturing Solutions",
+  "Other",
+] as const;
+
+export const BUDGET_RANGES = [
+  "Not yet defined",
+  "Under ₹1,00,000",
+  "₹1,00,000 – ₹5,00,000",
+  "₹5,00,000 – ₹15,00,000",
+  "Above ₹15,00,000",
 ] as const;
 
 export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -38,47 +48,59 @@ export const contactFormSchema = z.object({
   company: z
     .string()
     .trim()
-    .max(160, "Company / Organisation name is too long.")
+    .max(160, "Company / organisation name is too long.")
     .optional()
     .default(""),
   email: z
     .string()
     .trim()
-    .email("Please enter a valid email address.")
+    .email("Please enter a valid business email address.")
     .max(180, "Email address is too long."),
-  contactNumber: z
+  phoneNumber: z
     .string()
     .trim()
-    .max(40, "Contact number is too long.")
+    .max(40, "Phone number is too long.")
     .regex(
       /^[+\d\s\-()]*$/,
-      "Contact number may only contain digits, spaces, +, -, and parentheses."
+      "Phone number may only contain digits, spaces, +, -, and parentheses."
     )
     .optional()
     .default(""),
-  serviceRequired: z
-    .string()
-    .trim()
-    .min(1, "Please select the service you require.")
-    .max(140),
-projectStage: z.enum(PROJECT_STAGES, {
-  error: "Please select your current project stage.",
-}),
+  enquiryType: z.enum(ENQUIRY_TYPES, {
+    message: "Please select an enquiry type.",
+  }),
   projectDescription: z
     .string()
     .trim()
     .min(
       20,
-      "Please share at least 20 characters describing your hardware project."
+      "Please share at least 20 characters describing your engineering requirement."
     )
     .max(5000, "Project description must be under 5,000 characters."),
-  expectedRequirements: z
+  estimatedQuantity: z
     .string()
     .trim()
-    .max(3000, "Expected requirements must be under 3,000 characters.")
+    .max(120, "Estimated quantity is too long.")
     .optional()
     .default(""),
-  // Honeypot field — must stay empty for human submissions
+  targetTimeline: z
+    .string()
+    .trim()
+    .max(120, "Target timeline is too long.")
+    .optional()
+    .default(""),
+  budgetRange: z
+    .string()
+    .trim()
+    .max(120, "Budget range is too long.")
+    .optional()
+    .default(""),
+  ndaRequested: z.boolean().optional().default(false),
+  consentAccepted: z.literal(true, {
+    message:
+      "Please confirm consent so Cirvix Labs can process your enquiry details.",
+  }),
+  // Hidden honeypot anti-spam field — must remain empty
   website: z.string().max(0).optional().default(""),
 });
 

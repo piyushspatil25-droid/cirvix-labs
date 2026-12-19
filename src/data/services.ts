@@ -1,77 +1,43 @@
-export type ServiceDiagramKey =
-  | "pcb"
-  | "embedded"
-  | "prototyping"
-  | "manufacturing"
-  | "electronics"
-  | "validation";
-
 export interface ServiceItem {
   id: string;
   number: string;
   title: string;
   shortTitle: string;
-  featuredOnHome: boolean;
-  diagram: ServiceDiagramKey;
-  homeSummary: string;
+  enquiryOption: string;
   overview: string;
   capabilities: string[];
-  technicalScope: string[];
   deliverables: string[];
-  developmentProcess: string[];
-  relatedTechnologies: string[];
+  scopeNote?: string;
 }
 
 /**
- * Data-driven services catalog.
- * To add a new service, append an entry to this array; the Services page,
- * navigation index, contact form dropdown, and footer update automatically.
+ * Six core Cirvix Labs engineering & manufacturing solution categories.
+ * Strictly aligned with verified capabilities — no invented lab certifications,
+ * high-speed interface claims, or unverified facility claims.
  */
 export const servicesData: ServiceItem[] = [
   {
-    id: "pcb-design-development",
+    id: "pcb-design-engineering",
     number: "01",
-    title: "PCB Design & Development",
-    shortTitle: "PCB Design",
-    featuredOnHome: true,
-    diagram: "pcb",
-    homeSummary:
-      "Schematic design, multilayer PCB layout, component selection, routing, design validation and PCB development.",
+    title: "PCB Design & Engineering",
+    shortTitle: "PCB Design & Engineering",
+    enquiryOption: "PCB Design",
     overview:
-      "We engineer production-ready printed circuit boards built around signal integrity, thermal management, EMI/EMC awareness, and manufacturability. Every schematic and multilayer layout is structured for clean bring-up and reliable fabrication.",
+      "Application-specific electronic hardware engineering from schematic architecture through multilayer PCB layout, component engineering, and fabrication-ready documentation.",
     capabilities: [
-      "System-level schematic capture and hierarchical architecture",
-      "Multilayer rigid, flex, and rigid-flex PCB layout",
-      "High-speed impedance-controlled and differential pair routing",
-      "Mixed-signal, power distribution, and analog front-end layout",
-      "Component selection, lifecycle verification, and BOM optimization",
-      "DFM, DFA, and DFT review prior to fabrication release",
-    ],
-    technicalScope: [
-      "2-layer to high-density multilayer stack-ups (HDI, blind/buried vias)",
-      "DDR, USB, Ethernet, CAN, RS-485, MIPI, and RF trace routing",
-      "Power electronics clearance, creepage, and thermal copper pours",
-      "Library management with verified IPC-7351 footprints and 3D STEP models",
+      "Schematic design and electrical architecture",
+      "PCB layout and multilayer PCB design",
+      "Component selection and BOM engineering",
+      "Power electronics and mixed-signal layout",
+      "Hardware design reviews and ERC/DRC checks",
+      "Design for Manufacturability (DFM) support",
+      "Complete fabrication and assembly documentation",
     ],
     deliverables: [
       "Native schematic and PCB layout design files",
-      "Gerber X2 / ODB++ fabrication packages and drill drawings",
-      "Structured BOM with MPNs, alternates, and assembly drawings",
-      "Pick-and-place centroid files and 3D STEP board assembly",
-    ],
-    developmentProcess: [
-      "Electrical specification and component architecture review",
-      "Schematic capture, ERC, and peer design review",
-      "Stack-up definition, placement, and constrained PCB routing",
-      "DRC verification, DFM audit, and manufacturing output release",
-    ],
-    relatedTechnologies: [
-      "Altium Designer",
-      "KiCad",
-      "IPC-2221 / IPC-7351",
-      "Impedance Control",
-      "Mixed-Signal Design",
-      "3D ECAD-MCAD",
+      "Gerber / ODB++ fabrication outputs and drill files",
+      "Structured Bill of Materials (BOM) and assembly drawings",
+      "Pick-and-place centroid data and 3D board models",
     ],
   },
   {
@@ -79,222 +45,120 @@ export const servicesData: ServiceItem[] = [
     number: "02",
     title: "Embedded Systems Development",
     shortTitle: "Embedded Systems",
-    featuredOnHome: true,
-    diagram: "embedded",
-    homeSummary:
-      "Microcontroller-based systems, firmware development, hardware integration and embedded electronics.",
+    enquiryOption: "Embedded Systems",
     overview:
-      "We architect embedded hardware and low-level firmware that bridges silicon and physical systems cleanly. From bare-metal real-time control to RTOS-based connected devices, our embedded stack is engineered for determinism, stability, and maintainability.",
+      "Embedded hardware and software engineering built for dependable operation—spanning microcontroller platforms, device drivers, communication interfaces, and full board bring-up.",
     capabilities: [
-      "Microcontroller and SoC architecture selection and bring-up",
-      "Bare-metal and RTOS firmware architecture (C / C++)",
-      "Peripheral driver development (SPI, I2C, UART, CAN, ADC/DAC, PWM)",
-      "Low-power sleep budgeting and battery-operated firmware design",
-      "Bootloaders, OTA update mechanisms, and diagnostics interfaces",
-      "Sensor fusion, closed-loop control, and industrial communications",
-    ],
-    technicalScope: [
-      "ARM Cortex-M (STM32, nRF52/53, NXP), ESP32, RP2040, TI C2000 & MSP families",
-      "FreeRTOS / Zephyr RTOS task scheduling and IPC design",
-      "Wired & wireless protocols: CAN/CAN-FD, Modbus, BLE, Wi-Fi, LoRa, Sub-GHz",
-      "Hardware abstraction layers designed for long-term code portability",
+      "Microcontroller-based hardware and firmware development",
+      "MCU and SoC platform architecture",
+      "Embedded firmware development (bare-metal and RTOS)",
+      "Low-level peripheral and device drivers",
+      "Embedded Linux development where applicable",
+      "Wired and wireless communication interfaces",
+      "Hardware-software integration, debugging, and system bring-up",
     ],
     deliverables: [
-      "Clean, version-controlled C/C++ firmware repository and build scripts",
-      "Board Support Package (BSP) and hardware bring-up test suite",
-      "Communication protocol specification and memory map documentation",
-      "Flashing procedures and production firmware binaries",
-    ],
-    developmentProcess: [
-      "Firmware architecture, pin-muxing, and memory budget planning",
-      "Hardware bring-up and peripheral driver verification",
-      "Application logic, state machines, and communications integration",
-      "Stress testing, power profiling, and release packaging",
-    ],
-    relatedTechnologies: [
-      "STM32 / ARM Cortex-M",
-      "ESP32",
-      "FreeRTOS",
-      "Zephyr RTOS",
-      "Embedded C / C++",
-      "CAN-FD / Modbus / BLE",
+      "Version-controlled firmware source repository",
+      "Board Support Package (BSP) and hardware bring-up utilities",
+      "Interface and protocol integration documentation",
+      "Production programming binaries and flashing guide",
     ],
   },
   {
-    id: "hardware-prototyping",
+    id: "electronics-control-systems",
     number: "03",
-    title: "Hardware Prototyping",
-    shortTitle: "Hardware Prototyping",
-    featuredOnHome: true,
-    diagram: "prototyping",
-    homeSummary:
-      "Proof of concept development, functional prototypes, electronics integration, testing and validation.",
+    title: "Electronics & Control Systems",
+    shortTitle: "Electronics & Control Systems",
+    enquiryOption: "Electronics & Control Systems",
     overview:
-      "Turning a technical concept into working physical hardware requires disciplined iteration. We build proof-of-concept rigs, integrated EVT/DVT prototypes, and enclosed functional hardware so you can validate performance early and de-risk production.",
+      "Custom industrial and application-specific control electronics designed for stable sensing, actuation, isolation, and power management in real operating environments.",
     capabilities: [
-      "Rapid proof-of-concept (PoC) electronics builds and feasibility validation",
-      "Functional engineering prototype (EVT / DVT) assembly and integration",
-      "Electromechanical enclosure integration and wiring harness definition",
-      "Initial board bring-up, debugging, and rework validation",
-      "Iterative design refinement based on bench and field measurements",
-    ],
-    technicalScope: [
-      "Bench-level subsystem evaluation and custom test carriers",
-      "CNC, 3D-printed, and sheet-metal prototype enclosure fit-checks",
-      "Sensor, actuator, display, and power-pack system integration",
-      "Thermal, mechanical clearance, and serviceability assessments",
+      "Industrial controller board development",
+      "Analog and digital sensor interfaces",
+      "Isolated I/O and protected industrial front-ends",
+      "Industrial communication interfaces",
+      "Data acquisition electronics",
+      "Motor and actuator control electronics",
+      "Power management and custom electronic circuits",
     ],
     deliverables: [
-      "Assembled and verified functional hardware prototype units",
-      "Bring-up checklist, bench test observations, and issue log",
-      "Design revision recommendations for next-stage hardware",
-      "Integration documentation and interconnect diagrams",
-    ],
-    developmentProcess: [
-      "Subsystem feasibility and risk-reduction proof of concept",
-      "Prototype PCB fabrication, PCBA assembly, and mechanical fit-up",
-      "Power-on bring-up, firmware flashing, and subsystem checkout",
-      "Integrated functional testing and revision planning",
-    ],
-    relatedTechnologies: [
-      "EVT / DVT Builds",
-      "Board Bring-Up",
-      "Enclosure Integration",
-      "Harness Design",
-      "Rapid Iteration",
+      "System block diagrams and electrical specifications",
+      "Circuit design, protection architecture, and schematic review",
+      "Integrated controller PCB and interface test plans",
+      "Interconnect and wiring documentation",
     ],
   },
   {
-    id: "manufacturing-support",
+    id: "product-development-integration",
     number: "04",
-    title: "Manufacturing Support",
-    shortTitle: "Manufacturing Support",
-    featuredOnHome: true,
-    diagram: "manufacturing",
-    homeSummary:
-      "PCB fabrication coordination, component sourcing, assembly support and manufacturing readiness.",
+    title: "Product Development & Integration",
+    shortTitle: "Product Development",
+    enquiryOption: "Product Development",
     overview:
-      "Great designs only succeed when they manufacture cleanly at repeatable yield. We bridge engineering and the factory floor—preparing complete manufacturing documentation, vetting component supply chains, coordinating fabrication and PCBA, and resolving production queries.",
+      "End-to-end engineering coordination uniting electronics architecture, embedded firmware, enclosure fitment, and technical documentation into a cohesive physical product.",
     capabilities: [
-      "Design for Manufacturing (DFM) and Design for Assembly (DFA) audits",
-      "BOM scrubbing, alternate part qualification, and lifecycle checks",
-      "PCB fabrication and turnkey PCBA vendor coordination",
-      "Panelization, stencil, and assembly documentation preparation",
-      "First-article inspection (FAI) and pilot-run engineering support",
-    ],
-    technicalScope: [
-      "Prototype batch, low-volume pilot runs, and production handoff packages",
-      "Component sourcing risk mitigation for long-lead or NRND parts",
-      "Production programming and functional test fixture guidance",
-      "Engineering Change Order (ECO) tracking across board revisions",
+      "Technical requirements analysis and feasibility scoping",
+      "System architecture and hardware architecture definition",
+      "Electronics and embedded firmware integration",
+      "Functional prototype development and iteration",
+      "Mechanical and electrical (ECAD–MCAD) integration",
+      "Structured engineering documentation and revision control",
     ],
     deliverables: [
-      "Factory-ready fabrication and assembly release package",
-      "Approved Vendor List (AVL) and verified alternate BOM",
-      "First-article review report and assembly clarifications log",
-      "Production test and programming procedure documentation",
-    ],
-    developmentProcess: [
-      "Pre-release DFM/DFA review and BOM supply-chain verification",
-      "Fabrication and assembly data handoff with vendor EQ resolution",
-      "First-article inspection and pilot batch verification",
-      "Production documentation freeze and scaling support",
-    ],
-    relatedTechnologies: [
-      "DFM / DFA",
-      "PCBA Coordination",
-      "BOM Scrubbing",
-      "First-Article Inspection",
-      "ECO Management",
+      "Product requirements and system architecture specification",
+      "Integrated hardware-firmware prototype builds",
+      "Enclosure clearance and electromechanical integration package",
+      "Engineering handover documentation",
     ],
   },
   {
-    id: "electronics-engineering",
+    id: "prototyping-testing-validation",
     number: "05",
-    title: "Electronics Engineering",
-    shortTitle: "Electronics Engineering",
-    featuredOnHome: false,
-    diagram: "electronics",
-    homeSummary:
-      "End-to-end analog, digital, and power circuit architecture engineered from first principles.",
+    title: "Prototyping, Testing & Validation",
+    shortTitle: "Prototyping & Testing",
+    enquiryOption: "Prototyping & Testing",
     overview:
-      "We solve foundational circuit engineering challenges across power conversion, precision analog sensing, motor control, and ruggedized industrial interfaces. Every circuit is backed by worst-case analysis, component derating, and protection design.",
+      "Disciplined prototype bring-up, electrical characterization, debugging, and functional design verification to catch issues early and validate hardware performance before production.",
     capabilities: [
-      "Analog front-end (AFE) conditioning for low-level sensors and transducers",
-      "DC-DC switching, LDO, battery charging, and power-path management",
-      "Motor drive stages, gate drivers, and high-current switching circuits",
-      "ESD, surge, reverse-polarity, and over-current protection design",
-      "Circuit simulation, tolerance stack-up, and thermal derating analysis",
-    ],
-    technicalScope: [
-      "Low-noise instrumentation amplifiers and high-resolution ADC interfaces",
-      "Isolated power and signal interfaces for industrial environments",
-      "EMI filtering and EMC-conscious circuit topology selection",
-      "SPICE simulation and worst-case component stress calculations",
+      "Functional prototype development and assembly bring-up",
+      "Power-on sequencing and subsystem functional testing",
+      "Electrical measurements and waveform verification",
+      "Root-cause hardware debugging and rework validation",
+      "Thermal checks where equipment and capability are available",
+      "Design verification testing and structured test documentation",
     ],
     deliverables: [
-      "Hardware architecture specification and block diagrams",
-      "Circuit simulation models and component derating sheets",
-      "Reviewed schematic designs with protection and test points",
-      "Power budget and thermal dissipation estimates",
+      "Assembled and verified engineering prototype units",
+      "Bring-up checklist and electrical measurement logs",
+      "Design verification findings and revision recommendations",
+      "Structured test documentation",
     ],
-    developmentProcess: [
-      "System requirements decomposition and architecture trade-offs",
-      "Circuit topology selection and SPICE verification",
-      "Component selection, derating, and protection design",
-      "Design review and integration into schematic capture",
-    ],
-    relatedTechnologies: [
-      "Analog Front-Ends",
-      "Power Electronics",
-      "SPICE Simulation",
-      "EMC / ESD Protection",
-      "Galvanic Isolation",
-    ],
+    scopeNote:
+      "Testing covers engineering bench verification and functional validation. Accredited regulatory or certified compliance lab testing is coordinated separately when required.",
   },
   {
-    id: "hardware-testing-validation",
+    id: "manufacturing-solutions",
     number: "06",
-    title: "Hardware Testing & Validation",
-    shortTitle: "Testing & Validation",
-    featuredOnHome: false,
-    diagram: "validation",
-    homeSummary:
-      "Structured bench characterization, debugging, reliability checks, and pre-compliance verification.",
+    title: "Manufacturing Solutions",
+    shortTitle: "Manufacturing Solutions",
+    enquiryOption: "Manufacturing Solutions",
     overview:
-      "Reliable products are verified under real electrical, thermal, and operational stress before they ship. We design structured test plans, instrument prototype hardware, characterize signal and power integrity, and isolate root causes quickly.",
+      "Practical transition from engineering prototype to buildable hardware—covering BOM management, sourcing coordination, assembly support, inspection, and production handover.",
     capabilities: [
-      "Structured Design Verification Testing (DVT) plans and execution",
-      "Power rail ripple, load-transient, and efficiency characterization",
-      "Signal integrity probing, bus decoding, and timing verification",
-      "Thermal profiling under sustained worst-case operating loads",
-      "Fault injection, boundary condition testing, and root-cause failure analysis",
-      "Pre-compliance EMC/EMI readiness review and debugging",
-    ],
-    technicalScope: [
-      "Oscilloscope, logic analyzer, spectrum analyzer, and thermal imaging verification",
-      "Automated or semi-automated bench test fixtures and test scripts",
-      "Long-duration soak testing and brownout / power-cycling resilience",
-      "Detailed compliance preparation checklists",
+      "PCB fabrication coordination and DFM file preparation",
+      "Component sourcing and BOM management",
+      "SMT and through-hole assembly support",
+      "PCBA inspection and assembly verification",
+      "Enclosure integration support",
+      "Low-volume production and structured production handover",
     ],
     deliverables: [
-      "Hardware Verification Test (HVT/DVT) plan and test matrix",
-      "Captured waveform plots, thermal profiles, and measurement logs",
-      "Defect tracking report with root-cause and corrective actions",
-      "Sign-off summary for engineering or pilot release",
+      "Manufacturing-ready Gerber, BOM, and assembly release package",
+      "BOM verification and sourcing readiness review",
+      "Assembled pilot / low-volume boards per confirmed scope",
+      "Production handover and assembly documentation",
     ],
-    developmentProcess: [
-      "Test matrix definition mapped directly to product requirements",
-      "Bench setup, instrumentation, and baseline measurement capture",
-      "Boundary, stress, and long-duration verification runs",
-      "Analysis, corrective action verification, and final test report",
-    ],
-    relatedTechnologies: [
-      "Signal Integrity",
-      "Power Integrity",
-      "Thermal Profiling",
-      "DVT Planning",
-      "Pre-Compliance EMC",
-    ],
+    scopeNote:
+      "Exact fabrication, SMT/through-hole assembly, inspection, and low-volume execution scope is confirmed per project based on current operational capabilities and technical requirements.",
   },
 ];

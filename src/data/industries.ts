@@ -2,155 +2,249 @@ export interface IndustryItem {
   id: string;
   number: string;
   title: string;
-  shortDescription: string;
+  shortTag: string;
   image: string;
   imageAlt: string;
   overview: string;
+  challenges: string[];
+  cirvixCapabilities: string[];
   applications: string[];
-  engineeringFocus: string[];
+  relatedServices: Array<{ label: string; href: string }>;
+  note?: string;
 }
 
 /**
- * Data-driven industries catalog.
- * Replace image files in /public/images/industry-*.jpg with your own photography when ready.
+ * Six focus industries served by Cirvix Labs.
+ * Accurate, technically grounded copy without unverified automotive or aerospace certification claims.
  */
 export const industriesData: IndustryItem[] = [
   {
     id: "industrial-automation",
     number: "01",
     title: "Industrial Automation",
-    shortDescription:
-      "Ruggedized control electronics, PLC modules, isolated I/O, and deterministic fieldbus hardware built for demanding environments.",
+    shortTag: "Controllers, isolated I/O & monitoring",
     image: "/images/industry-automation.jpg",
     imageAlt:
-      "Industrial DIN-rail automation controller hardware in dark anodized chassis",
+      "Industrial controller electronics in a matte dark anodized enclosure",
     overview:
-      "Industrial environments demand hardware that withstands electrical noise, wide temperature swings, and continuous 24/7 operation. We design ruggedized control boards, sensor interfaces, and field-bus communication nodes built around long-term reliability.",
-    applications: [
-      "DIN-rail industrial controllers and remote I/O expansion modules",
-      "Isolated RS-485, Modbus, CAN, and Industrial Ethernet gateways",
-      "Condition monitoring and predictive maintenance sensor nodes",
-      "Machine safety interlocks, HMI boards, and actuator control units",
+      "Industrial equipment requires dependable control electronics capable of operating reliably amid electrical noise, continuous duty cycles, and varied field wiring conditions.",
+    challenges: [
+      "Protecting sensitive digital logic from electrical transients, surges, and ground loops",
+      "Maintaining dependable field communication across noisy industrial environments",
+      "Selecting long-lifecycle components suitable for multi-year industrial deployment",
     ],
-    engineeringFocus: [
-      "Galvanic isolation & surge/ESD protection",
-      "Wide-input industrial power stages (12V–48V DC)",
-      "Long-lifecycle component selection",
+    cirvixCapabilities: [
+      "Custom industrial controller PCB design and power protection",
+      "Isolated I/O and robust field communication interfaces",
+      "Deterministic embedded firmware and hardware-software bring-up",
+    ],
+    applications: [
+      "Machine controllers",
+      "Industrial sensor interfaces",
+      "Communication gateways",
+      "Isolated I/O",
+      "Monitoring electronics",
+    ],
+    relatedServices: [
+      {
+        label: "Electronics & Control Systems",
+        href: "/services#electronics-control-systems",
+      },
+      {
+        label: "PCB Design & Engineering",
+        href: "/services#pcb-design-engineering",
+      },
     ],
   },
   {
     id: "robotics-autonomous-systems",
     number: "02",
     title: "Robotics & Autonomous Systems",
-    shortDescription:
-      "High-density compute carriers, motor control electronics, sensor fusion boards, and compact power distribution for autonomous platforms.",
+    shortTag: "Actuation, sensing & power distribution",
     image: "/images/industry-robotics.jpg",
     imageAlt:
-      "Precision dark robotic actuator joint with integrated encoder electronics",
+      "Precision dark robotic actuator joint with integrated control electronics",
     overview:
-      "Autonomous platforms combine tight space, weight, and power budgets with real-time actuation and sensing. We develop custom carrier boards, closed-loop motor controllers, and power distribution units engineered for reliability under motion and vibration.",
-    applications: [
-      "BLDC / servo motor controllers and high-resolution encoder interfaces",
-      "Custom carrier boards for edge compute modules and LiDAR/IMU integration",
-      "Smart power distribution boards (PDBs) with telemetry and e-fuse protection",
-      "Real-time low-level safety and motion control microcontrollers",
+      "Robotic platforms integrate tight spatial envelopes, dynamic motor loads, real-time sensor feedback, and structured power distribution across moving mechanical assemblies.",
+    challenges: [
+      "Packaging mixed-signal control and power paths into compact footprints",
+      "Managing switching noise from motor drivers alongside sensitive sensor interfaces",
+      "Coordinating mechanical fitment, connectors, and embedded real-time control",
     ],
-    engineeringFocus: [
-      "Compact high-density multilayer PCB layout",
-      "Deterministic CAN-FD and real-time control loops",
-      "Vibration-tolerant connectors & thermal path design",
+    cirvixCapabilities: [
+      "Compact multilayer controller and sensor carrier PCB engineering",
+      "Motor driver, actuator control, and power distribution electronics",
+      "Embedded control firmware and prototype system integration",
+    ],
+    applications: [
+      "Robot controller electronics",
+      "Motor drivers",
+      "Sensor interfaces",
+      "Power distribution",
+      "Embedded control",
+    ],
+    relatedServices: [
+      {
+        label: "Embedded Systems Development",
+        href: "/services#embedded-systems-development",
+      },
+      {
+        label: "Product Development & Integration",
+        href: "/services#product-development-integration",
+      },
+    ],
+  },
+  {
+    id: "energy-storage-power-electronics",
+    number: "03",
+    title: "Energy Storage & Power Electronics",
+    shortTag: "Monitoring, battery interfaces & power control",
+    image: "/images/industry-energy.jpg",
+    imageAlt:
+      "Power electronics hardware with copper inductors and matte-black heatsinks",
+    overview:
+      "Energy storage and power-conversion systems depend on accurate electrical monitoring, safe spacing, clean power routing, and resilient control electronics.",
+    challenges: [
+      "Managing thermal dissipation, current paths, and clearance requirements",
+      "Ensuring clean analog voltage/current measurement near switching stages",
+      "Integrating reliable monitoring and system communication interfaces",
+    ],
+    cirvixCapabilities: [
+      "Power electronics and power-management PCB design",
+      "Monitoring, sensing, and battery-related interface electronics",
+      "Prototype bring-up, electrical measurements, and system integration",
+    ],
+    applications: [
+      "Monitoring and control electronics",
+      "Communication interfaces",
+      "Battery-related monitoring interfaces",
+      "Power-management electronics",
+      "System integration",
+    ],
+    relatedServices: [
+      {
+        label: "PCB Design & Engineering",
+        href: "/services#pcb-design-engineering",
+      },
+      {
+        label: "Prototyping, Testing & Validation",
+        href: "/services#prototyping-testing-validation",
+      },
     ],
   },
   {
     id: "electric-mobility",
-    number: "03",
+    number: "04",
     title: "Electric Mobility",
-    shortDescription:
-      "Battery management electronics, vehicle control units, charging interfaces, and power-stage engineering for EV systems.",
+    shortTag: "Vehicle subsystems & motor-control electronics",
     image: "/images/industry-emobility.jpg",
     imageAlt:
-      "Electric mobility battery management PCB with heavy copper busbars",
+      "Electric mobility power electronics board with heavy copper pathways",
     overview:
-      "Electric mobility platforms rely on precise energy sensing, safe high-current switching, and resilient automotive-grade communications. We engineer modular electronics supporting battery management, powertrain auxiliary systems, and smart charging hardware.",
+      "Electric mobility platforms rely on cohesive electronic subsystems for monitoring, motor control, and embedded communication across compact vehicle architectures.",
+    challenges: [
+      "Engineering reliable power and signal interfaces under variable load conditions",
+      "Achieving clean mechanical and harness integration within vehicle enclosures",
+      "Validating functional stability during early prototype and development stages",
+    ],
+    cirvixCapabilities: [
+      "Custom electronic subsystems and embedded control modules",
+      "Monitoring interfaces and motor-control electronics engineering",
+      "Functional prototyping, bring-up, and manufacturing handover support",
+    ],
     applications: [
-      "Battery Management System (BMS) slave/master electronics and cell balancing",
-      "Vehicle Control Units (VCUs) and instrument cluster electronics",
-      "On-board and off-board smart EV charger control boards",
-      "High-current sensing, contactor drivers, and pre-charge circuits",
+      "Vehicle electronic subsystems",
+      "Monitoring interfaces",
+      "Motor-control electronics",
+      "Embedded modules",
     ],
-    engineeringFocus: [
-      "Heavy-copper layout & creepage/clearance discipline",
-      "CAN bus diagnostics and fault-safe state handling",
-      "Thermal management and current-path optimization",
+    relatedServices: [
+      {
+        label: "Electronics & Control Systems",
+        href: "/services#electronics-control-systems",
+      },
+      {
+        label: "Manufacturing Solutions",
+        href: "/services#manufacturing-solutions",
+      },
     ],
-  },
-  {
-    id: "energy-power-electronics",
-    number: "04",
-    title: "Energy & Power Electronics",
-    shortDescription:
-      "Power conversion stages, smart metering, energy storage controllers, and high-efficiency switching hardware.",
-    image: "/images/industry-energy.jpg",
-    imageAlt:
-      "High-power electronics board with copper inductors and matte black heatsinks",
-    overview:
-      "Efficient power conversion and accurate energy monitoring require careful magnetic, thermal, and layout engineering. We design control boards, power stages, and monitoring hardware for distributed energy, storage, and power-management systems.",
-    applications: [
-      "DC-DC converters, MPPT controllers, and inverter control boards",
-      "Smart energy meters and precision current/voltage telemetry modules",
-      "Energy storage system (ESS) management and protection electronics",
-      "Automated transfer switches and load-management controllers",
-    ],
-    engineeringFocus: [
-      "Low-inductance switching loops & EMI suppression",
-      "High-voltage isolation barriers and safety spacing",
-      "Thermal simulation and derating verification",
-    ],
+    note: "Engineering support focuses on subsystem design, embedded development, and functional prototyping. Automotive regulatory or functional-safety certifications are outside standard scope unless explicitly qualified through accredited partners.",
   },
   {
     id: "iot-connected-devices",
     number: "05",
     title: "IoT & Connected Devices",
-    shortDescription:
-      "Ultra-low-power wireless sensor nodes, RF-conscious PCB layouts, edge gateways, and connected product electronics.",
+    shortTag: "Sensor nodes, gateways & edge telemetry",
     image: "/images/industry-iot.jpg",
     imageAlt:
-      "Compact matte-black wireless IoT sensor PCB with gold RF antenna trace",
+      "Compact wireless IoT sensor node circuit board with RF antenna trace",
     overview:
-      "Connected hardware succeeds when RF performance, battery longevity, enclosure aesthetics, and unit cost align. We engineer compact connected products from schematic and antenna matching through firmware and manufacturing transfer.",
-    applications: [
-      "Battery-powered BLE, Wi-Fi, Thread, LoRa, and cellular IoT nodes",
-      "Multi-protocol edge gateways and smart asset trackers",
-      "Wearable and compact handheld sensing instruments",
-      "OTA-capable embedded firmware with secure device provisioning",
+      "Connected electronic products require tight coordination between compact PCB layout, low-power embedded firmware, wireless connectivity, and manufacturable enclosure design.",
+    challenges: [
+      "Balancing power consumption, battery life, and reliable wireless connectivity",
+      "Designing compact, cost-conscious hardware ready for repeatable assembly",
+      "Unifying sensor interfaces, embedded firmware, and gateway telemetry",
     ],
-    engineeringFocus: [
-      "Microamp sleep optimization & power-path design",
-      "RF layout, antenna keep-outs, and impedance matching",
-      "DFM optimization for scalable consumer/commercial runs",
+    cirvixCapabilities: [
+      "Compact mixed-signal PCB design and power management",
+      "Microcontroller firmware, wireless integration, and edge device drivers",
+      "End-to-end prototype builds and low-volume manufacturing preparation",
+    ],
+    applications: [
+      "Sensor nodes",
+      "Connected devices",
+      "Gateways",
+      "Telemetry electronics",
+      "Wireless connectivity",
+      "Edge electronics",
+    ],
+    relatedServices: [
+      {
+        label: "Embedded Systems Development",
+        href: "/services#embedded-systems-development",
+      },
+      {
+        label: "Product Development & Integration",
+        href: "/services#product-development-integration",
+      },
     ],
   },
   {
-    id: "research-deep-tech",
+    id: "aerospace-research-electronics",
     number: "06",
-    title: "Research & Deep-Tech Innovation",
-    shortDescription:
-      "Custom scientific instrumentation, precision data acquisition hardware, and first-of-a-kind engineering prototypes.",
+    title: "Aerospace & Research Electronics",
+    shortTag: "Custom instrumentation & engineering prototypes",
     image: "/images/industry-research.jpg",
     imageAlt:
-      "Custom scientific instrumentation hardware prototype on dark optical bench",
+      "Custom instrumentation and research electronics prototype on optical bench",
     overview:
-      "Research teams, labs, and deep-tech founders often need bespoke hardware that cannot be bought off the shelf. We collaborate closely with scientists and innovators to translate experimental concepts into accurate, repeatable physical hardware.",
+      "Research teams, laboratories, and deep-tech engineering groups frequently require custom instrumentation, data acquisition boards, and bespoke prototypes tailored to specialized experiments.",
+    challenges: [
+      "Translating experimental specifications into clean, repeatable custom hardware",
+      "Designing accurate low-noise analog sensing and data acquisition front-ends",
+      "Delivering well-documented prototypes that engineering teams can iterate on",
+    ],
+    cirvixCapabilities: [
+      "Custom instrumentation and data acquisition PCB engineering",
+      "Embedded acquisition firmware and hardware-software bring-up",
+      "Functional prototyping, electrical measurements, and documentation",
+    ],
     applications: [
-      "Precision low-noise analog data acquisition (DAQ) boards",
-      "Custom laboratory automation, timing, and sensor test rigs",
-      "Novel deep-tech proof-of-concept hardware and demonstrator units",
-      "Transitioning lab-bench setups into compact, field-deployable electronics",
+      "Custom instrumentation",
+      "Data acquisition",
+      "Research electronics",
+      "Engineering prototypes",
     ],
-    engineeringFocus: [
-      "Ultra-low-noise analog design & shielding",
-      "Rapid prototyping with measurable characterization",
-      "Collaborative, transparent engineering documentation",
+    relatedServices: [
+      {
+        label: "Prototyping, Testing & Validation",
+        href: "/services#prototyping-testing-validation",
+      },
+      {
+        label: "PCB Design & Engineering",
+        href: "/services#pcb-design-engineering",
+      },
     ],
+    note: "Capabilities focus on research electronics, ground instrumentation, and engineering prototypes. Cirvix Labs does not claim aerospace manufacturing certification or flight-qualified hardware production.",
   },
 ];

@@ -1,58 +1,76 @@
 import type { Metadata } from "next";
 import React from "react";
 import { servicesData } from "@/data/services";
+import { siteConfig } from "@/data/site";
 import { PageHero } from "@/components/PageHero";
 import { ServiceIndex } from "@/components/ServiceIndex";
-import { ServiceDiagram } from "@/components/ServiceDiagrams";
 import { ActionButton } from "@/components/ActionButton";
 import { Reveal } from "@/components/Reveal";
 import { FinalCtaSection } from "@/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Electronics Engineering & Manufacturing Services",
   description:
-    "Full-spectrum hardware engineering services: PCB Design & Development, Embedded Systems, Hardware Prototyping, Electronics Engineering, Hardware Testing & Validation, and Manufacturing Support.",
+    "Explore Cirvix Labs services: PCB Design & Engineering, Embedded Systems Development, Electronics & Control Systems, Product Development & Integration, Prototyping & Validation, and Manufacturing Solutions.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
+  const serviceListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Cirvix Labs Engineering Services",
+    itemListElement: servicesData.map((service, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "Service",
+        name: service.title,
+        description: service.overview,
+        provider: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
+        areaServed: "IN",
+      },
+    })),
+  };
+
   return (
     <>
-      <PageHero
-        eyebrow="SERVICES • TECHNICAL CAPABILITIES"
-        title={
-          <>
-            ENGINEERING{" "}
-            <span className="text-[#FF873D]">CAPABILITIES.</span>
-          </>
-        }
-        description="Six integrated hardware engineering disciplines structured to take products from schematic capture and embedded architecture through verified prototypes and manufacturing transfer."
-        action={
-          <ActionButton href="/contact" variant="primary" size="sm">
-            Request Engineering Scope
-          </ActionButton>
-        }
-        meta={[
-          { label: "DISCIPLINES", value: "06 Core Services" },
-          { label: "ENGAGEMENT", value: "Turnkey or Modular" },
-          { label: "OWNERSHIP", value: "Full Native Files" },
-          { label: "STANDARDS", value: "IPC & DFM Driven" },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceListJsonLd),
+        }}
       />
 
-      <section className="bg-[#10141A]">
+      <PageHero
+        eyebrow="SERVICES • CAPABILITIES"
+        title="Electronics Engineering & Manufacturing Solutions"
+        description="Six structured engineering and product-development capabilities designed to guide electronic hardware from initial schematic through verification and manufacturing preparation."
+        action={
+          <ActionButton href="/contact" variant="primary" size="sm">
+            Request a Quote
+          </ActionButton>
+        }
+      />
+
+      <section className="border-b border-[#22292E] bg-[#121619]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="py-16 md:py-24">
-
-            {/* Mobile horizontal quick jump */}
+            {/* Mobile quick-jump pills */}
             <div className="mb-10 flex gap-2 overflow-x-auto pb-2 lg:hidden">
               {servicesData.map((service) => (
                 <a
                   key={service.id}
                   href={`#${service.id}`}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[3px] border border-[#292E35] bg-[#14181E] px-3.5 text-xs font-medium text-[#A1A7B0] hover:border-[#FF873D] hover:text-[#F5F5F5]"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[3px] border border-[#22292E] bg-[#171C20] px-3.5 text-xs font-medium text-[#A8B0B5] hover:border-[#C87945] hover:text-[#F3F4F2]"
                 >
-                  <span className="text-[#FF873D]">{service.number}</span>
+                  <span className="font-mono-tech text-[#C87945]">
+                    {service.number}
+                  </span>
                   <span>{service.shortTitle}</span>
                 </a>
               ))}
@@ -61,55 +79,38 @@ export default function ServicesPage() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <ServiceIndex services={servicesData} />
 
-              <div className="space-y-12 lg:col-span-8">
+              <div className="space-y-8 lg:col-span-8">
                 {servicesData.map((service) => (
                   <Reveal key={service.id}>
                     <article
                       id={service.id}
-                      className="scroll-mt-28 rounded-[4px] border border-[#292E35] bg-[#14181E] p-6 sm:p-9"
+                      className="scroll-mt-28 rounded-[4px] border border-[#22292E] bg-[#171C20] p-6 sm:p-9"
                     >
-                      {/* Header */}
-                      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#292E35] pb-5">
-                        <div>
-                          <span className="tech-label text-[#FF873D]">
-                            SERVICE {service.number}
-                          </span>
-                          <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
-                            {service.title}
-                          </h2>
-                        </div>
-                        <div className="w-40 rounded-[3px] border border-[#292E35] bg-[#0B0D10] p-2">
-                          <ServiceDiagram
-                            type={service.diagram}
-                            className="h-16 w-full"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Overview */}
-                      <div className="mt-6">
-                        <h3 className="tech-label text-[11px] text-[#6E7682]">
-                          OVERVIEW
-                        </h3>
-                        <p className="mt-2.5 text-base leading-relaxed text-[#A1A7B0]">
+                      <div className="border-b border-[#22292E] pb-5">
+                        <span className="tech-label text-[#C87945]">
+                          SERVICE {service.number}
+                        </span>
+                        <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F2] sm:text-3xl">
+                          {service.title}
+                        </h2>
+                        <p className="mt-3 text-base leading-relaxed text-[#A8B0B5]">
                           {service.overview}
                         </p>
                       </div>
 
-                      {/* Capabilities + Technical Scope */}
-                      <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[#292E35]/80 pt-7 md:grid-cols-2">
+                      <div className="mt-7 grid grid-cols-1 gap-8 md:grid-cols-2">
                         <div>
-                          <h3 className="tech-label text-[11px] text-[#FF873D]">
+                          <h3 className="tech-label text-[11px] text-[#F3F4F2]">
                             CAPABILITIES
                           </h3>
-                          <ul className="mt-3.5 space-y-2.5">
+                          <ul className="mt-4 space-y-2.5">
                             {service.capabilities.map((cap) => (
                               <li
                                 key={cap}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A1A7B0]"
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A8B0B5]"
                               >
                                 <span
-                                  className="mt-2 h-1 w-1 shrink-0 bg-[#FF873D]"
+                                  className="mt-2 h-1 w-1 shrink-0 bg-[#C87945]"
                                   aria-hidden="true"
                                 />
                                 <span>{cap}</span>
@@ -119,40 +120,17 @@ export default function ServicesPage() {
                         </div>
 
                         <div>
-                          <h3 className="tech-label text-[11px] text-[#FF873D]">
-                            TECHNICAL SCOPE
+                          <h3 className="tech-label text-[11px] text-[#F3F4F2]">
+                            TYPICAL DELIVERABLES
                           </h3>
-                          <ul className="mt-3.5 space-y-2.5">
-                            {service.technicalScope.map((scope) => (
-                              <li
-                                key={scope}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A1A7B0]"
-                              >
-                                <span
-                                  className="mt-2 h-1 w-1 shrink-0 bg-[#A1A7B0]"
-                                  aria-hidden="true"
-                                />
-                                <span>{scope}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-
-                      {/* Deliverables + Development Process */}
-                      <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[#292E35]/80 pt-7 md:grid-cols-2">
-                        <div>
-                          <h3 className="tech-label text-[11px] text-[#F5F5F5]">
-                            DELIVERABLES
-                          </h3>
-                          <ul className="mt-3.5 space-y-2.5">
+                          <ul className="mt-4 space-y-2.5">
                             {service.deliverables.map((del) => (
                               <li
                                 key={del}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A1A7B0]"
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A8B0B5]"
                               >
                                 <span
-                                  className="mt-2 h-1 w-1 shrink-0 bg-[#FF873D]"
+                                  className="mt-2 h-1 w-1 shrink-0 bg-[#768087]"
                                   aria-hidden="true"
                                 />
                                 <span>{del}</span>
@@ -160,57 +138,29 @@ export default function ServicesPage() {
                             ))}
                           </ul>
                         </div>
-
-                        <div>
-                          <h3 className="tech-label text-[11px] text-[#F5F5F5]">
-                            DEVELOPMENT PROCESS
-                          </h3>
-                          <ol className="mt-3.5 space-y-2.5">
-                            {service.developmentProcess.map((step, i) => (
-                              <li
-                                key={step}
-                                className="flex items-start gap-3 text-sm leading-relaxed text-[#A1A7B0]"
-                              >
-                                <span className="tech-label mt-1 text-[10px] text-[#FF873D]">
-                                  0{i + 1}
-                                </span>
-                                <span>{step}</span>
-                              </li>
-                            ))}
-                          </ol>
-                        </div>
                       </div>
 
-                      {/* Related Technologies */}
-                      <div className="mt-8 border-t border-[#292E35]/80 pt-6">
-                        <h3 className="tech-label text-[11px] text-[#6E7682]">
-                          RELATED TECHNOLOGIES
-                        </h3>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {service.relatedTechnologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-[2px] border border-[#292E35] bg-[#0B0D10] px-3 py-1.5 text-xs text-[#A1A7B0]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                      {service.scopeNote && (
+                        <div className="mt-7 rounded-[3px] border border-[#22292E] bg-[#0B0E10]/70 px-4 py-3 text-xs leading-relaxed text-[#A8B0B5]">
+                          <span className="tech-label mr-2 text-[10px] text-[#C87945]">
+                            SCOPE NOTE:
+                          </span>
+                          {service.scopeNote}
                         </div>
-                      </div>
+                      )}
 
-                      {/* Enquiry CTA */}
-                      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#292E35] pt-6">
-                        <p className="text-xs uppercase tracking-[0.12em] text-[#6E7682]">
-                          Need {service.shortTitle} support?
-                        </p>
+                      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#22292E] pt-6">
+                        <span className="text-xs text-[#768087]">
+                          Discuss technical scope for {service.shortTitle}
+                        </span>
                         <ActionButton
                           href={`/contact?service=${encodeURIComponent(
-                            service.title
+                            service.enquiryOption
                           )}`}
                           variant="primary"
                           size="sm"
                         >
-                          Enquire About {service.shortTitle}
+                          Request a Quote
                         </ActionButton>
                       </div>
                     </article>

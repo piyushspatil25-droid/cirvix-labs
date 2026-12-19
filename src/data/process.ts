@@ -3,56 +3,38 @@ export interface ProcessStep {
   phase: string;
   title: string;
   description: string;
-  details: string[];
 }
 
+/**
+ * Approved four-stage Cirvix Labs engineering process:
+ * DESIGN -> DEVELOP -> VALIDATE -> PRODUCE
+ */
 export const processSteps: ProcessStep[] = [
   {
     number: "01",
-    phase: "DISCOVER",
-    title: "Discover",
-    description:
-      "Understand the idea, requirements and technical challenges.",
-    details: [
-      "Requirements & constraints analysis",
-      "Feasibility & architecture scoping",
-      "Risk & component availability review",
-    ],
-  },
-  {
-    number: "02",
     phase: "DESIGN",
     title: "Design",
     description:
-      "Develop schematics, PCB layouts, architecture and engineering solutions.",
-    details: [
-      "Schematic capture & circuit simulation",
-      "Multilayer PCB layout & signal integrity",
-      "Embedded system & firmware architecture",
-    ],
+      "Understand requirements and develop the electronic and system architecture.",
+  },
+  {
+    number: "02",
+    phase: "DEVELOP",
+    title: "Develop",
+    description: "Engineer the hardware, PCB and embedded software.",
   },
   {
     number: "03",
-    phase: "PROTOTYPE",
-    title: "Prototype",
+    phase: "VALIDATE",
+    title: "Validate",
     description:
-      "Build, integrate, test and validate hardware.",
-    details: [
-      "Fabrication, PCBA & board bring-up",
-      "Firmware integration & bench testing",
-      "Thermal, functional & iterative validation",
-    ],
+      "Test functionality, debug systems and verify engineering performance.",
   },
   {
     number: "04",
-    phase: "REALISE",
-    title: "Realise",
+    phase: "PRODUCE",
+    title: "Produce",
     description:
-      "Support manufacturing readiness and product development.",
-    details: [
-      "DFM / DFA optimization & BOM hardening",
-      "Fabrication & assembly coordination",
-      "Pilot run support & production handoff",
-    ],
+      "Prepare manufacturing documentation and coordinate production according to the confirmed project scope.",
   },
 ];

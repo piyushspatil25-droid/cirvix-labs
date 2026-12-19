@@ -14,12 +14,12 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Chat with Cirvix Labs on WhatsApp"
       title="Chat on WhatsApp"
-      className="group fixed right-5 bottom-5 z-40 inline-flex h-12 items-center gap-2.5 rounded-[4px] border border-[#292E35] bg-[#14181E]/95 px-3.5 text-[#F5F5F5] shadow-[0_8px_30px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF873D]"
+      className="group fixed right-5 bottom-5 z-40 inline-flex h-11 items-center gap-2.5 rounded-[3px] border border-[#2E373E] bg-[#171C20]/95 px-3.5 text-[#F3F4F2] backdrop-blur-md transition-colors duration-200 hover:border-[#C87945]"
     >
-      <span className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-[#FF873D]/15 text-[#FF873D] transition-colors group-hover:bg-[#FF873D] group-hover:text-[#0B0D10]">
-        <MessageCircle className="h-4 w-4" />
+      <span className="flex h-6 w-6 items-center justify-center rounded-[2px] bg-[#C87945]/15 text-[#C87945] transition-colors group-hover:bg-[#C87945] group-hover:text-[#0B0E10]">
+        <MessageCircle className="h-3.5 w-3.5" />
       </span>
-      <span className="hidden text-[11px] font-medium uppercase tracking-[0.13em] text-[#F5F5F5] sm:inline">
+      <span className="hidden font-mono-tech text-[11px] font-medium uppercase tracking-[0.12em] text-[#F3F4F2] sm:inline">
         WhatsApp
       </span>
     </a>

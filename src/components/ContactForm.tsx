@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
@@ -8,38 +9,38 @@ import {
   Paperclip,
   X,
   Loader2,
+  ChevronDown,
 } from "lucide-react";
-import { servicesData } from "@/data/services";
 import {
-  PROJECT_STAGES,
+  ENQUIRY_TYPES,
+  BUDGET_RANGES,
   MAX_ATTACHMENT_BYTES,
   validateAttachmentFile,
 } from "@/lib/contactSchema";
 import { ActionButton } from "./ActionButton";
-
-const serviceOptions = [
-  ...servicesData.map((s) => s.title),
-  "Full Hardware Product Development",
-  "Other Engineering Requirement",
-];
 
 type FieldErrors = Partial<Record<string, string>>;
 
 export function ContactForm() {
   const searchParams = useSearchParams();
   const initialService = searchParams.get("service") || "";
-  const validInitialService = serviceOptions.includes(initialService)
+  const validInitialType = (ENQUIRY_TYPES as readonly string[]).includes(
+    initialService
+  )
     ? initialService
     : "";
 
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
-  const [contactNumber, setContactNumber] = useState("");
-  const [serviceRequired, setServiceRequired] = useState(validInitialService);
-  const [projectStage, setProjectStage] = useState<string>("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [enquiryType, setEnquiryType] = useState(validInitialType);
   const [projectDescription, setProjectDescription] = useState("");
-  const [expectedRequirements, setExpectedRequirements] = useState("");
+  const [estimatedQuantity, setEstimatedQuantity] = useState("");
+  const [targetTimeline, setTargetTimeline] = useState("");
+  const [budgetRange, setBudgetRange] = useState("");
+  const [ndaRequested, setNdaRequested] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const [attachment, setAttachment] = useState<File | null>(null);
 
@@ -48,7 +49,9 @@ export function ContactForm() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [serverMessage, setServerMessage] = useState("");
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const submittingRef = useRef(false);
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0] ?? null;
@@ -79,17 +82,18 @@ export function ContactForm() {
       errors.fullName = "Please enter your full name.";
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      errors.email = "Please enter a valid email address.";
+      errors.email = "Please enter a valid business email address.";
     }
-    if (!serviceRequired) {
-      errors.serviceRequired = "Please select a service.";
-    }
-    if (!projectStage) {
-      errors.projectStage = "Please select your current project stage.";
+    if (!enquiryType) {
+      errors.enquiryType = "Please select an enquiry type.";
     }
     if (projectDescription.trim().length < 20) {
       errors.projectDescription =
         "Please provide at least 20 characters describing your project.";
+    }
+    if (!consentAccepted) {
+      errors.consentAccepted =
+        "Please confirm consent so we can review and respond to your enquiry.";
     }
     if (attachment) {
       const fileError = validateAttachmentFile(attachment);
@@ -100,16 +104,19 @@ export function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submittingRef.current) return;
+
     setServerMessage("");
 
     const errors = validateClient();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setStatus("error");
-      setServerMessage("Please review the highlighted fields below.");
+      setServerMessage("Please correct the highlighted fields below.");
       return;
     }
 
+    submittingRef.current = true;
     setFieldErrors({});
     setStatus("submitting");
 
@@ -118,11 +125,14 @@ export function ContactForm() {
       formData.append("fullName", fullName.trim());
       formData.append("company", company.trim());
       formData.append("email", email.trim());
-      formData.append("contactNumber", contactNumber.trim());
-      formData.append("serviceRequired", serviceRequired);
-      formData.append("projectStage", projectStage);
+      formData.append("phoneNumber", phoneNumber.trim());
+      formData.append("enquiryType", enquiryType);
       formData.append("projectDescription", projectDescription.trim());
-      formData.append("expectedRequirements", expectedRequirements.trim());
+      formData.append("estimatedQuantity", estimatedQuantity.trim());
+      formData.append("targetTimeline", targetTimeline.trim());
+      formData.append("budgetRange", budgetRange);
+      formData.append("ndaRequested", String(ndaRequested));
+      formData.append("consentAccepted", String(consentAccepted));
       formData.append("website", website);
       if (attachment) {
         formData.append("attachment", attachment);
@@ -141,54 +151,63 @@ export function ContactForm() {
         }
         setStatus("error");
         setServerMessage(
-          data.error || "Unable to submit enquiry. Please try again."
+          data.error ||
+            "Unable to deliver your enquiry right now. Please email sales@cirvixlabs.in."
         );
         return;
       }
 
       setStatus("success");
       setServerMessage(
-        data.message || "Your project enquiry has been submitted."
+        data.message || "Your project enquiry has been delivered."
       );
       setFullName("");
       setCompany("");
       setEmail("");
-      setContactNumber("");
-      setServiceRequired("");
-      setProjectStage("");
+      setPhoneNumber("");
+      setEnquiryType("");
       setProjectDescription("");
-      setExpectedRequirements("");
+      setEstimatedQuantity("");
+      setTargetTimeline("");
+      setBudgetRange("");
+      setNdaRequested(false);
+      setConsentAccepted(false);
       setAttachment(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
       setStatus("error");
       setServerMessage(
-        "Network error while submitting enquiry. Please check your connection and try again."
+        "Network error while submitting enquiry. Please check your connection or email sales@cirvixlabs.in."
       );
+    } finally {
+      submittingRef.current = false;
     }
   }
 
   const inputBase =
-    "mt-2 block w-full min-h-[46px] rounded-[3px] border bg-[#0B0D10] px-4 py-3 text-sm text-[#F5F5F5] placeholder:text-[#6E7682] transition-colors focus:border-[#FF873D] focus:outline-none";
+    "mt-2 block h-[46px] w-full rounded-[3px] border bg-[#0B0E10] px-4 py-2.5 text-sm text-[#F3F4F2] placeholder:text-[#768087] transition-colors focus:border-[#C87945] focus:outline-none";
+
+  const textareaBase =
+    "mt-2 block w-full rounded-[3px] border bg-[#0B0E10] px-4 py-3 text-sm text-[#F3F4F2] placeholder:text-[#768087] transition-colors focus:border-[#C87945] focus:outline-none";
 
   const fieldBorder = (name: string) =>
-    fieldErrors[name] ? "border-red-500/80" : "border-[#292E35]";
+    fieldErrors[name] ? "border-red-500/80" : "border-[#22292E]";
 
   if (status === "success") {
     return (
       <div
         role="status"
         aria-live="polite"
-        className="rounded-[4px] border border-[#FF873D]/50 bg-[#14181E] p-8 sm:p-10"
+        className="rounded-[4px] border border-[#C87945]/50 bg-[#171C20] p-8 sm:p-10"
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-[3px] bg-[#FF873D]/15 text-[#FF873D]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-[3px] bg-[#C87945]/15 text-[#C87945]">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <p className="tech-label mt-6 text-[#FF873D]">ENQUIRY RECEIVED</p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F5F5F5] sm:text-3xl">
-          Project Brief Submitted Successfully.
+        <p className="tech-label mt-6 text-[#C87945]">ENQUIRY DELIVERED</p>
+        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F3F4F2] sm:text-3xl">
+          Request Received.
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#A8B0B5] sm:text-base">
           {serverMessage}
         </p>
         <div className="mt-8">
@@ -212,18 +231,18 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[4px] border border-[#292E35] bg-[#14181E] p-6 sm:p-9"
+      className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6 sm:p-9"
     >
-      <div className="border-b border-[#292E35] pb-5">
-        <p className="tech-label text-[11px] text-[#FF873D]">
-          PROJECT ENQUIRY BRIEF
+      <div className="border-b border-[#22292E] pb-5">
+        <p className="tech-label text-[11px] text-[#C87945]">
+          REQUEST A QUOTE / PROJECT ENQUIRY
         </p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F5F5F5]">
-          Tell Us About Your Hardware Requirement.
+        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F3F4F2]">
+          Share Your Engineering Requirements
         </h2>
       </div>
 
-      {/* Honeypot anti-spam field */}
+      {/* Honeypot anti-spam trap */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input
@@ -248,13 +267,13 @@ export function ContactForm() {
       )}
 
       <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {/* Full Name */}
+        {/* 1. Full Name */}
         <div>
           <label
             htmlFor="fullName"
-            className="tech-label text-[11px] text-[#A1A7B0]"
+            className="tech-label text-[11px] text-[#A8B0B5]"
           >
-            Full Name <span className="text-[#FF873D]">*</span>
+            Full Name <span className="text-[#C87945]">*</span>
           </label>
           <input
             id="fullName"
@@ -262,22 +281,24 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            placeholder="e.g. Aarav Mehta"
+            placeholder="Your full name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             aria-invalid={Boolean(fieldErrors.fullName)}
             className={`${inputBase} ${fieldBorder("fullName")}`}
           />
           {fieldErrors.fullName && (
-            <p className="mt-1.5 text-xs text-red-400">{fieldErrors.fullName}</p>
+            <p className="mt-1.5 text-xs text-red-400">
+              {fieldErrors.fullName}
+            </p>
           )}
         </div>
 
-        {/* Company / Organisation */}
+        {/* 2. Company / Organisation */}
         <div>
           <label
             htmlFor="company"
-            className="tech-label text-[11px] text-[#A1A7B0]"
+            className="tech-label text-[11px] text-[#A8B0B5]"
           >
             Company / Organisation
           </label>
@@ -286,20 +307,20 @@ export function ContactForm() {
             name="company"
             type="text"
             autoComplete="organization"
-            placeholder="Company, lab, or university"
+            placeholder="Company, startup, or research lab"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             className={`${inputBase} ${fieldBorder("company")}`}
           />
         </div>
 
-        {/* Email */}
+        {/* 3. Business Email */}
         <div>
           <label
             htmlFor="email"
-            className="tech-label text-[11px] text-[#A1A7B0]"
+            className="tech-label text-[11px] text-[#A8B0B5]"
           >
-            Email <span className="text-[#FF873D]">*</span>
+            Business Email <span className="text-[#C87945]">*</span>
           </label>
           <input
             id="email"
@@ -307,7 +328,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder="name@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(fieldErrors.email)}
@@ -318,117 +339,92 @@ export function ContactForm() {
           )}
         </div>
 
-        {/* Contact Number */}
+        {/* 4. Phone Number */}
         <div>
           <label
-            htmlFor="contactNumber"
-            className="tech-label text-[11px] text-[#A1A7B0]"
+            htmlFor="phoneNumber"
+            className="tech-label text-[11px] text-[#A8B0B5]"
           >
-            Contact Number
+            Phone Number
           </label>
           <input
-            id="contactNumber"
-            name="contactNumber"
+            id="phoneNumber"
+            name="phoneNumber"
             type="tel"
             autoComplete="tel"
             placeholder="+91 98765 43210"
-            value={contactNumber}
-            onChange={(e) => setContactNumber(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.contactNumber)}
-            className={`${inputBase} ${fieldBorder("contactNumber")}`}
+            value={phoneNumber}
+            onChange={(e) => setPhoneNumber(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.phoneNumber)}
+            className={`${inputBase} ${fieldBorder("phoneNumber")}`}
           />
-          {fieldErrors.contactNumber && (
+          {fieldErrors.phoneNumber && (
             <p className="mt-1.5 text-xs text-red-400">
-              {fieldErrors.contactNumber}
+              {fieldErrors.phoneNumber}
             </p>
           )}
         </div>
 
-        {/* Service Required */}
-        <div>
+        {/* 5. Enquiry Type */}
+        <div className="sm:col-span-2">
           <label
-            htmlFor="serviceRequired"
-            className="tech-label text-[11px] text-[#A1A7B0]"
+            htmlFor="enquiryType"
+            className="tech-label text-[11px] text-[#A8B0B5]"
           >
-            Service Required <span className="text-[#FF873D]">*</span>
+            Enquiry Type <span className="text-[#C87945]">*</span>
           </label>
-          <select
-            id="serviceRequired"
-            name="serviceRequired"
-            required
-            value={serviceRequired}
-            onChange={(e) => setServiceRequired(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.serviceRequired)}
-            className={`${inputBase} ${fieldBorder("serviceRequired")}`}
-          >
-            <option value="" disabled>
-              Select a service
-            </option>
-            {serviceOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
+          <div className="relative mt-2">
+            <select
+              id="enquiryType"
+              name="enquiryType"
+              required
+              value={enquiryType}
+              onChange={(e) => setEnquiryType(e.target.value)}
+              aria-invalid={Boolean(fieldErrors.enquiryType)}
+              className={`block h-[46px] w-full appearance-none rounded-[3px] border bg-[#0B0E10] py-2.5 pr-10 pl-4 text-sm text-[#F3F4F2] transition-colors focus:border-[#C87945] focus:outline-none ${fieldBorder(
+                "enquiryType"
+              )}`}
+            >
+              <option value="" disabled>
+                Select enquiry type
               </option>
-            ))}
-          </select>
-          {fieldErrors.serviceRequired && (
+              {ENQUIRY_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#A8B0B5]"
+              aria-hidden="true"
+            />
+          </div>
+          {fieldErrors.enquiryType && (
             <p className="mt-1.5 text-xs text-red-400">
-              {fieldErrors.serviceRequired}
-            </p>
-          )}
-        </div>
-
-        {/* Current Project Stage */}
-        <div>
-          <label
-            htmlFor="projectStage"
-            className="tech-label text-[11px] text-[#A1A7B0]"
-          >
-            Current Project Stage <span className="text-[#FF873D]">*</span>
-          </label>
-          <select
-            id="projectStage"
-            name="projectStage"
-            required
-            value={projectStage}
-            onChange={(e) => setProjectStage(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.projectStage)}
-            className={`${inputBase} ${fieldBorder("projectStage")}`}
-          >
-            <option value="" disabled>
-              Select current stage
-            </option>
-            {PROJECT_STAGES.map((stage) => (
-              <option key={stage} value={stage}>
-                {stage}
-              </option>
-            ))}
-          </select>
-          {fieldErrors.projectStage && (
-            <p className="mt-1.5 text-xs text-red-400">
-              {fieldErrors.projectStage}
+              {fieldErrors.enquiryType}
             </p>
           )}
         </div>
       </div>
 
-      {/* Project Description */}
+      {/* 6. Project Description */}
       <div className="mt-5">
         <label
           htmlFor="projectDescription"
-          className="tech-label text-[11px] text-[#A1A7B0]"
+          className="tech-label text-[11px] text-[#A8B0B5]"
         >
-          Project Description <span className="text-[#FF873D]">*</span>
+          Project Description <span className="text-[#C87945]">*</span>
         </label>
         <textarea
           id="projectDescription"
           name="projectDescription"
-          rows={4}
+          rows={5}
           required
-          placeholder="Outline your hardware concept, core interfaces, power/size constraints, or technical challenges..."
+          placeholder="Describe what you are building, key technical requirements, interfaces, or where engineering support is needed..."
           value={projectDescription}
           onChange={(e) => setProjectDescription(e.target.value)}
           aria-invalid={Boolean(fieldErrors.projectDescription)}
-          className={`${inputBase} min-h-[120px] resize-y ${fieldBorder(
+          className={`${textareaBase} min-h-[130px] resize-y ${fieldBorder(
             "projectDescription"
           )}`}
         />
@@ -439,54 +435,101 @@ export function ContactForm() {
         )}
       </div>
 
-      {/* Expected Requirements */}
-      <div className="mt-5">
-        <label
-          htmlFor="expectedRequirements"
-          className="tech-label text-[11px] text-[#A1A7B0]"
-        >
-          Expected Requirements
-        </label>
-        <textarea
-          id="expectedRequirements"
-          name="expectedRequirements"
-          rows={3}
-          placeholder="Target deliverables, estimated timeline, compliance targets, or quantity expectations (optional)..."
-          value={expectedRequirements}
-          onChange={(e) => setExpectedRequirements(e.target.value)}
-          className={`${inputBase} min-h-[92px] resize-y ${fieldBorder(
-            "expectedRequirements"
-          )}`}
-        />
+      {/* 7. Estimated Quantity | 8. Target Timeline | 9. Budget Range */}
+      <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <div>
+          <label
+            htmlFor="estimatedQuantity"
+            className="tech-label text-[11px] text-[#A8B0B5]"
+          >
+            Estimated Quantity
+          </label>
+          <input
+            id="estimatedQuantity"
+            name="estimatedQuantity"
+            type="text"
+            placeholder="e.g. 5 prototypes / 100 units"
+            value={estimatedQuantity}
+            onChange={(e) => setEstimatedQuantity(e.target.value)}
+            className={`${inputBase} ${fieldBorder("estimatedQuantity")}`}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="targetTimeline"
+            className="tech-label text-[11px] text-[#A8B0B5]"
+          >
+            Target Timeline
+          </label>
+          <input
+            id="targetTimeline"
+            name="targetTimeline"
+            type="text"
+            placeholder="e.g. 6–8 weeks / Q2"
+            value={targetTimeline}
+            onChange={(e) => setTargetTimeline(e.target.value)}
+            className={`${inputBase} ${fieldBorder("targetTimeline")}`}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="budgetRange"
+            className="tech-label text-[11px] text-[#A8B0B5]"
+          >
+            Budget Range
+          </label>
+          <div className="relative mt-2">
+            <select
+              id="budgetRange"
+              name="budgetRange"
+              value={budgetRange}
+              onChange={(e) => setBudgetRange(e.target.value)}
+              className={`block h-[46px] w-full appearance-none rounded-[3px] border bg-[#0B0E10] py-2.5 pr-10 pl-4 text-sm text-[#F3F4F2] transition-colors focus:border-[#C87945] focus:outline-none ${fieldBorder(
+                "budgetRange"
+              )}`}
+            >
+              <option value="">Select range (optional)</option>
+              {BUDGET_RANGES.map((range) => (
+                <option key={range} value={range}>
+                  {range}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#A8B0B5]"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
       </div>
 
-      {/* Optional File Attachment */}
+      {/* 10. File Upload */}
       <div className="mt-5">
         <label
           htmlFor="attachment"
-          className="tech-label text-[11px] text-[#A1A7B0]"
+          className="tech-label text-[11px] text-[#A8B0B5]"
         >
-          Optional File Attachment (PDF, ZIP, PNG, JPG — Max{" "}
+          File Upload (Optional — PDF, ZIP, PNG, JPG, WEBP · Max{" "}
           {MAX_ATTACHMENT_BYTES / (1024 * 1024)} MB)
         </label>
         <div
-          className={`mt-2 flex flex-col gap-3 rounded-[3px] border border-dashed bg-[#0B0D10] p-4 sm:flex-row sm:items-center sm:justify-between ${fieldBorder(
+          className={`mt-2 flex flex-col gap-3 rounded-[3px] border border-dashed bg-[#0B0E10] p-4 sm:flex-row sm:items-center sm:justify-between ${fieldBorder(
             "attachment"
           )}`}
         >
-          <div className="flex items-center gap-3 text-sm text-[#A1A7B0]">
-            <Paperclip className="h-4 w-4 shrink-0 text-[#FF873D]" />
+          <div className="flex items-center gap-3 text-sm text-[#A8B0B5]">
+            <Paperclip className="h-4 w-4 shrink-0 text-[#C87945]" />
             {attachment ? (
-              <span className="truncate text-[#F5F5F5]">
+              <span className="truncate text-[#F3F4F2]">
                 {attachment.name}{" "}
-                <span className="text-xs text-[#6E7682]">
+                <span className="text-xs text-[#768087]">
                   ({(attachment.size / (1024 * 1024)).toFixed(2)} MB)
                 </span>
               </span>
             ) : (
-              <span>
-                Attach block diagram, specification PDF, or reference archive
-              </span>
+              <span>Attach block diagram, requirement sheet, or reference files</span>
             )}
           </div>
 
@@ -502,7 +545,7 @@ export function ContactForm() {
             />
             <label
               htmlFor="attachment"
-              className="inline-flex min-h-[40px] cursor-pointer items-center rounded-[3px] border border-[#292E35] bg-[#14181E] px-3.5 text-xs font-medium uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors hover:border-[#FF873D]"
+              className="inline-flex min-h-[40px] cursor-pointer items-center rounded-[3px] border border-[#22292E] bg-[#171C20] px-3.5 text-xs font-medium uppercase tracking-[0.12em] text-[#F3F4F2] transition-colors hover:border-[#C87945]"
             >
               {attachment ? "Replace File" : "Select File"}
             </label>
@@ -514,7 +557,7 @@ export function ContactForm() {
                   setAttachment(null);
                   if (fileInputRef.current) fileInputRef.current.value = "";
                 }}
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[3px] border border-[#292E35] bg-[#14181E] text-[#A1A7B0] hover:border-red-500/60 hover:text-red-400"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[3px] border border-[#22292E] bg-[#171C20] text-[#A8B0B5] hover:border-red-500/60 hover:text-red-400"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -528,10 +571,62 @@ export function ContactForm() {
         )}
       </div>
 
+      {/* 11. NDA Request + 12. Consent Checkbox */}
+      <div className="mt-6 space-y-3.5 border-t border-[#22292E] pt-6">
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-[#A8B0B5]">
+          <input
+            type="checkbox"
+            name="ndaRequested"
+            checked={ndaRequested}
+            onChange={(e) => setNdaRequested(e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-[#C87945]"
+          />
+          <span>
+            <strong className="font-medium text-[#F3F4F2]">
+              Request Mutual NDA
+            </strong>{" "}
+            — I would like to execute a Non-Disclosure Agreement before sharing
+            confidential schematics or technical documentation.
+          </span>
+        </label>
+
+        <div>
+          <label className="flex cursor-pointer items-start gap-3 text-sm text-[#A8B0B5]">
+            <input
+              type="checkbox"
+              name="consentAccepted"
+              required
+              checked={consentAccepted}
+              onChange={(e) => setConsentAccepted(e.target.checked)}
+              aria-invalid={Boolean(fieldErrors.consentAccepted)}
+              className="mt-1 h-4 w-4 shrink-0 accent-[#C87945]"
+            />
+            <span>
+              I consent to Cirvix Labs processing the information submitted in
+              this form to evaluate and respond to my enquiry in accordance with
+              the{" "}
+              <Link
+                href="/privacy"
+                className="text-[#C87945] underline underline-offset-4 hover:text-[#F3F4F2]"
+              >
+                Privacy Policy
+              </Link>
+              . <span className="text-[#C87945]">*</span>
+            </span>
+          </label>
+          {fieldErrors.consentAccepted && (
+            <p className="mt-1.5 pl-7 text-xs text-red-400">
+              {fieldErrors.consentAccepted}
+            </p>
+          )}
+        </div>
+      </div>
+
       {/* Submit */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#292E35] pt-6">
-        <p className="text-xs text-[#6E7682]">
-          Need a mutual NDA before sharing schematics? Mention it in your brief.
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#22292E] pt-6">
+        <p className="text-xs text-[#768087]">
+          Enquiries are routed to{" "}
+          <span className="text-[#A8B0B5]">sales@cirvixlabs.in</span>.
         </p>
 
         <ActionButton
@@ -545,7 +640,7 @@ export function ContactForm() {
               Submitting...
             </span>
           ) : (
-            "Submit Project Enquiry"
+            "Submit Enquiry"
           )}
         </ActionButton>
       </div>

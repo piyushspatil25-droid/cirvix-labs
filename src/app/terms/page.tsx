@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms and Conditions governing use of the Cirvix Labs website and engineering enquiry services.",
+    "Terms and Conditions governing use of the Cirvix Labs website and enquiry channels.",
   alternates: { canonical: "/terms" },
 };
 
@@ -14,90 +14,71 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
-        eyebrow="LEGAL • WEBSITE TERMS"
-        title={
-          <>
-            TERMS &amp; <span className="text-[#FF873D]">CONDITIONS.</span>
-          </>
-        }
-        description="Terms governing access to the Cirvix Labs website, technical publications, and project enquiry channels."
+        eyebrow="LEGAL • TERMS"
+        title="Terms & Conditions"
+        description="General terms governing access to the Cirvix Labs website and project enquiry channels."
       />
 
-      <section className="bg-[#10141A]">
+      <section className="bg-[#121619]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="py-16 md:py-24">
-
-            <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
-              <div className="rounded-[3px] border border-[#FF873D]/40 bg-[#FF873D]/[0.06] p-4 text-xs text-[#F5F5F5]">
-                <strong className="text-[#FF873D]">[TO BE CONFIRMED]:</strong>{" "}
-                Have legal counsel finalize governing law, jurisdiction, and
-                entity registration details prior to launch.
+            <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#A8B0B5] sm:text-base">
+              <div className="rounded-[3px] border border-[#C87945]/40 bg-[#171C20] p-4 text-xs text-[#F3F4F2]">
+                <strong className="text-[#C87945]">Draft for Review:</strong>{" "}
+                No unverified registration numbers, office address, or
+                jurisdiction clauses have been invented. Please review with
+                legal counsel before formal publication.
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  1. General Information
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                  1. Website Information
                 </h2>
                 <p className="mt-3">
-                  Content published on this website—including service
-                  descriptions, engineering notes, and technical tutorials—is
-                  provided for general informational purposes only and does not
-                  constitute a binding commercial quotation or formal design
-                  warranty.
+                  Content published on cirvixlabs.in provides general
+                  information about Cirvix Labs engineering capabilities and
+                  does not constitute a binding commercial offer or warranty.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  2. Project Engagements &amp; Agreements
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                  2. Commercial Engagements
                 </h2>
                 <p className="mt-3">
-                  All hardware engineering, PCB design, embedded development,
+                  All electronics engineering, PCB design, embedded development,
                   prototyping, and manufacturing support engagements are
-                  governed strictly by a separate written Statement of Work
-                  (SOW), Master Services Agreement (MSA), and Mutual NDA signed
-                  by both parties.
+                  governed by a separate written quotation, Statement of Work
+                  (SOW), and applicable confidentiality agreement agreed by both
+                  parties.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
                   3. Intellectual Property
                 </h2>
                 <p className="mt-3">
-                  The Cirvix Labs name, geometric logo mark, website design, and
-                  original technical articles remain the intellectual property
-                  of Cirvix Labs. Client project intellectual property ownership
-                  and deliverable transfer terms are defined in each executed
-                  project contract.
+                  The Cirvix Labs name, brand identity, and original website
+                  content belong to Cirvix Labs. Intellectual property ownership
+                  for client deliverables is defined explicitly in each executed
+                  project agreement.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  4. Acceptable Use
+                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                  4. Contact
                 </h2>
                 <p className="mt-3">
-                  You agree not to submit malicious files, automated spam, or
-                  unlawful content through our contact forms or attempt to
-                  disrupt website infrastructure.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                  5. Contact
-                </h2>
-                <p className="mt-3">
-                  Questions regarding these Terms &amp; Conditions may be
-                  directed to{" "}
+                  Questions regarding these terms may be directed to{" "}
                   <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="text-[#FF873D] underline underline-offset-4"
+                    href={`mailto:${siteConfig.contact.officialEmail}`}
+                    className="text-[#C87945] underline underline-offset-4"
                   >
-                    {siteConfig.contact.email}
-                  </a>
-                  .
+                    {siteConfig.contact.officialEmail}
+                  </a>{" "}
+                  ({siteConfig.contact.location}).
                 </p>
               </div>
             </div>

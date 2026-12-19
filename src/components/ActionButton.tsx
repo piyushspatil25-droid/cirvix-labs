@@ -31,7 +31,7 @@ interface ButtonActionProps extends BaseProps {
 export type ActionButtonProps = LinkActionProps | ButtonActionProps;
 
 /**
- * Clean single-piece engineered button used across all CTAs.
+ * Restrained industrial CTA button in Copper Orange (#C87945) / Deep Slate (#22292E).
  */
 export function ActionButton({
   children,
@@ -46,16 +46,16 @@ export function ActionButton({
 
   const sizeClass =
     size === "sm"
-      ? "h-10 min-h-[40px] px-5 text-[11px]"
+      ? "h-10 min-h-[40px] px-4 text-[11px]"
       : "h-12 min-h-[48px] px-6 text-xs";
 
   const variantClass = isPrimary
-    ? "bg-[#FF873D] text-[#0B0D10] border border-[#FF873D] hover:bg-[#FF9A5C] hover:border-[#FF9A5C]"
+    ? "bg-[#C87945] text-[#0B0E10] border border-[#C87945] hover:bg-[#A96A43] hover:border-[#A96A43]"
     : isLight
-    ? "bg-[#F5F5F5] text-[#0B0D10] border border-[#F5F5F5] hover:bg-[#FF873D] hover:border-[#FF873D]"
-    : "bg-[#0B0D10]/70 text-[#F5F5F5] border border-[#292E35] hover:border-[#FF873D]/80 hover:bg-[#151A22]";
+    ? "bg-[#F3F4F2] text-[#0B0E10] border border-[#F3F4F2] hover:bg-[#C87945] hover:border-[#C87945]"
+    : "bg-transparent text-[#F3F4F2] border border-[#2E373E] hover:border-[#C87945] hover:bg-[#171C20]";
 
-  const baseClass = `inline-flex items-center justify-center whitespace-nowrap rounded-[3px] font-medium uppercase tracking-[0.13em] transition-all duration-200 hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF873D] ${sizeClass} ${variantClass} ${className}`;
+  const baseClass = `inline-flex items-center justify-center whitespace-nowrap rounded-[3px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C87945] ${sizeClass} ${variantClass} ${className}`;
 
   if ("href" in rest && rest.href) {
     if (rest.external) {
@@ -90,7 +90,7 @@ export function ActionButton({
       disabled={rest.disabled}
       onClick={rest.onClick}
       aria-label={ariaLabel}
-      className={`${baseClass} cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0`}
+      className={`${baseClass} cursor-pointer disabled:cursor-not-allowed disabled:opacity-50`}
     >
       {children}
     </button>

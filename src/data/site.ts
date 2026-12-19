@@ -1,58 +1,56 @@
 /**
  * Central site configuration for Cirvix Labs.
- *
- * PLACEHOLDER NOTICE:
- * Replace contact email, phone, location, and social URLs below (and in `.env`)
- * before deploying to production.
+ * Verified company information only — no invented addresses, founding dates, or links.
  */
 
 export const siteConfig = {
   name: "Cirvix Labs",
   legalName: "Cirvix Labs",
-  tagline: "From Concept to Creation.",
+  positioning: "Product Development & Electronics Engineering Startup",
+  descriptor: "ELECTRONICS PRODUCT ENGINEERING & MANUFACTURING SOLUTIONS",
+  tagline: "Engineering Electronics. Enabling Innovation.",
   description:
-    "Hardware Engineering & Product Development Company. From PCB design and embedded systems to hardware prototyping and manufacturing support, we turn ambitious ideas into engineered reality.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://cirvixlabs.com",
+    "Cirvix Labs is a product development and electronics engineering startup in Pune, India — delivering PCB design, embedded systems, electronics development, prototyping, and manufacturing solutions.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://cirvixlabs.in",
 
-  // Contact details
   contact: {
-    email: "contact@cirvixlabs.in",
+    officialEmail: "Piyush.patil@cirvixlabs.in",
+    salesEmail: "sales@cirvixlabs.in",
     phoneDisplay: "+91 95610 14589",
-    location: "[TO BE CONFIRMED — City, Country]", // [PLACEHOLDER]
-    responseTime: "Within 1–2 business days",
+    phoneHref: "+919561014589",
+    location: "Pune, Maharashtra, India",
   },
 
-  // PLACEHOLDER: Update with live social profile URLs
   socials: {
-    linkedin: "https://www.linkedin.com/company/cirvix-labs", // [PLACEHOLDER]
-    instagram: "https://www.instagram.com/cirvixlabs", // [PLACEHOLDER]
-    youtube: "https://www.youtube.com/@cirvixlabs", // [PLACEHOLDER]
+    instagram: "https://www.instagram.com/cirvixlabs/",
+    // LinkedIn not currently available — omitted intentionally
   },
 
-  // WhatsApp configuration (reads from .env.local with live fallback)
   whatsapp: {
     number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919561014589",
     prefill:
       process.env.NEXT_PUBLIC_WHATSAPP_PREFILL ||
-      "Hello Cirvix Labs, I'd like to discuss a hardware project with your team.",
+      "Hello Cirvix Labs, I would like to discuss an electronics engineering project.",
   },
 
+  /**
+   * Public navigation only.
+   * Products & Solutions, Projects, and Resources remain hidden until approved content is ready.
+   */
   navLinks: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Industries", href: "/industries" },
-    { label: "Our Work", href: "/work" },
+    { label: "Contact", href: "/contact" },
   ] as const,
 
-  footerQuickLinks: [
+  footerNavLinks: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Industries", href: "/industries" },
-    { label: "Our Work", href: "/work" },
-    { label: "Resources", href: "/resources" },
-    { label: "Contact", href: "/contact" },
+    { label: "Request a Quote", href: "/contact" },
   ] as const,
 };
 

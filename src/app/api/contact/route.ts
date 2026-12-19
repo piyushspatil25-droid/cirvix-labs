@@ -14,7 +14,7 @@ function getClientIp(req: NextRequest): string {
   if (forwarded) {
     return forwarded.split(",")[0].trim();
   }
-  return req.headers.get("x-real-ip") || "unknown";
+  return req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "unknown";
 }
 
 export async function POST(req: NextRequest) {
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
           ok: false,
           error: `Too many enquiries submitted recently. Please try again in ${Math.ceil(
             rate.retryAfterSeconds / 60
-          )} minutes.`,
+          )} minutes, or email sales@cirvixlabs.in directly.`,
         },
         {
           status: 429,
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     // 2. Parse multipart/form-data
     const formData = await req.formData();
 
-    // Silent spam trap if honeypot was filled
+    // Silent anti-spam trap if honeypot was filled
     const honeypot = String(formData.get("website") || "");
     if (honeypot.trim().length > 0) {
       return NextResponse.json({
@@ -53,17 +53,20 @@ export async function POST(req: NextRequest) {
       fullName: sanitizeText(String(formData.get("fullName") || "")),
       company: sanitizeText(String(formData.get("company") || "")),
       email: sanitizeText(String(formData.get("email") || "")),
-      contactNumber: sanitizeText(String(formData.get("contactNumber") || "")),
-      serviceRequired: sanitizeText(
-        String(formData.get("serviceRequired") || "")
-      ),
-      projectStage: sanitizeText(String(formData.get("projectStage") || "")),
+      phoneNumber: sanitizeText(String(formData.get("phoneNumber") || "")),
+      enquiryType: sanitizeText(String(formData.get("enquiryType") || "")),
       projectDescription: sanitizeText(
         String(formData.get("projectDescription") || "")
       ),
-      expectedRequirements: sanitizeText(
-        String(formData.get("expectedRequirements") || "")
+      estimatedQuantity: sanitizeText(
+        String(formData.get("estimatedQuantity") || "")
       ),
+      targetTimeline: sanitizeText(
+        String(formData.get("targetTimeline") || "")
+      ),
+      budgetRange: sanitizeText(String(formData.get("budgetRange") || "")),
+      ndaRequested: formData.get("ndaRequested") === "true",
+      consentAccepted: formData.get("consentAccepted") === "true",
       website: "",
     };
 
@@ -87,7 +90,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Optional file attachment validation (max 10 MB, PDF/ZIP/image only)
+    // 4. Validate optional attachment (<= 10 MB, PDF/ZIP/PNG/JPG/WEBP)
     let attachment: MailAttachment | undefined;
     const maybeFile = formData.get("attachment");
     if (maybeFile instanceof File && maybeFile.size > 0) {
@@ -112,24 +115,33 @@ export async function POST(req: NextRequest) {
       };
     }
 
-    // 5. Deliver email via Cloudflare native send_email (or Resend fallback)
+    // 5. Deliver email — NEVER simulate success if delivery did not happen
     const delivery = await sendEnquiryEmail(parsed.data, attachment);
+
+    if (!delivery.delivered) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Email delivery is not configured in this environment. Please send your enquiry directly to sales@cirvixlabs.in or WhatsApp +91 95610 14589.",
+        },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json({
       ok: true,
       message:
-        delivery.provider === "dev-log"
-          ? "Your project enquiry has been validated and logged locally (live email delivery runs automatically on Cloudflare Workers)."
-          : "Thank you. Your project enquiry has been received by the Cirvix Labs engineering desk.",
+        "Thank you. Your enquiry has been delivered to our engineering sales team. We will review your requirements and respond shortly.",
       provider: delivery.provider,
     });
   } catch (err) {
-    console.error("[Cirvix Labs Contact API] Error:", err);
+    console.error("[Cirvix Labs Contact API] Delivery error:", err);
     return NextResponse.json(
       {
         ok: false,
         error:
-          "We could not process your enquiry right now. Please email us directly or try again shortly.",
+          "We could not deliver your enquiry right now. Please email sales@cirvixlabs.in or contact us on WhatsApp (+91 95610 14589).",
       },
       { status: 500 }
     );

@@ -1,44 +1,32 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
-import { projectsData } from "@/data/projects";
-import { getAllResources } from "@/lib/resources";
 
+/**
+ * XML Sitemap exposing approved public pages only.
+ * Hidden sections (Products, Projects, Resources) are intentionally excluded.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const now = new Date();
 
-  const staticRoutes = [
-    "",
-    "/about",
-    "/services",
-    "/industries",
-    "/work",
-    "/resources",
-    "/contact",
-    "/privacy",
-    "/terms",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
+  const publicRoutes: Array<{
+    path: string;
+    changeFrequency: "weekly" | "monthly";
+    priority: number;
+  }> = [
+    { path: "", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/contact", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/industries", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/privacy", changeFrequency: "monthly", priority: 0.3 },
+    { path: "/terms", changeFrequency: "monthly", priority: 0.3 },
+  ];
+
+  return publicRoutes.map((route) => ({
+    url: `${baseUrl}${route.path}`,
     lastModified: now,
-    changeFrequency: (route === "" ? "weekly" : "monthly") as
-      | "weekly"
-      | "monthly",
-    priority: route === "" ? 1.0 : route === "/services" || route === "/contact" ? 0.9 : 0.8,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
-
-  const projectRoutes = projectsData.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const resourceRoutes = getAllResources().map((post) => ({
-    url: `${baseUrl}/resources/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  }));
-
-  return [...staticRoutes, ...projectRoutes, ...resourceRoutes];
 }
