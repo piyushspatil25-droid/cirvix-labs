@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
@@ -185,29 +185,29 @@ export function ContactForm() {
   }
 
   const inputBase =
-    "mt-2 block h-[46px] w-full rounded-[3px] border bg-[#0B0E10] px-4 py-2.5 text-sm text-[#F3F4F2] placeholder:text-[#768087] transition-colors focus:border-[#C87945] focus:outline-none";
+    "mt-2 block h-[46px] w-full rounded-[3px] border bg-[#0B0D10] px-4 py-2.5 text-sm text-[#F5F5F5] placeholder:text-[#6E7682] transition-colors focus:border-[#FF873D] focus:outline-none";
 
   const textareaBase =
-    "mt-2 block w-full rounded-[3px] border bg-[#0B0E10] px-4 py-3 text-sm text-[#F3F4F2] placeholder:text-[#768087] transition-colors focus:border-[#C87945] focus:outline-none";
+    "mt-2 block w-full rounded-[3px] border bg-[#0B0D10] px-4 py-3 text-sm text-[#F5F5F5] placeholder:text-[#6E7682] transition-colors focus:border-[#FF873D] focus:outline-none";
 
   const fieldBorder = (name: string) =>
-    fieldErrors[name] ? "border-red-500/80" : "border-[#22292E]";
+    fieldErrors[name] ? "border-red-500/80" : "border-[#292E35]";
 
   if (status === "success") {
     return (
       <div
         role="status"
         aria-live="polite"
-        className="rounded-[4px] border border-[#C87945]/50 bg-[#171C20] p-8 sm:p-10"
+        className="rounded-[4px] border border-[#FF873D]/50 bg-[#151A22] p-8 sm:p-10"
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-[3px] bg-[#C87945]/15 text-[#C87945]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-[3px] bg-[#FF873D]/15 text-[#FF873D]">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <p className="tech-label mt-6 text-[#C87945]">ENQUIRY DELIVERED</p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F3F4F2] sm:text-3xl">
+        <p className="tech-label mt-6 text-[#FF873D]">ENQUIRY DELIVERED</p>
+        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F5F5F5] sm:text-3xl">
           Request Received.
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#A8B0B5] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
           {serverMessage}
         </p>
         <div className="mt-8">
@@ -231,13 +231,13 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6 sm:p-9"
+      className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6 sm:p-9"
     >
-      <div className="border-b border-[#22292E] pb-5">
-        <p className="tech-label text-[11px] text-[#C87945]">
+      <div className="border-b border-[#292E35] pb-5">
+        <p className="tech-label text-[11px] text-[#FF873D]">
           REQUEST A QUOTE / PROJECT ENQUIRY
         </p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F3F4F2]">
+        <h2 className="mt-2 font-display text-2xl font-semibold text-[#F5F5F5]">
           Share Your Engineering Requirements
         </h2>
       </div>
@@ -271,9 +271,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="fullName"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
-            Full Name <span className="text-[#C87945]">*</span>
+            Full Name <span className="text-[#FF873D]">*</span>
           </label>
           <input
             id="fullName"
@@ -298,7 +298,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="company"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
             Company / Organisation
           </label>
@@ -318,9 +318,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
-            Business Email <span className="text-[#C87945]">*</span>
+            Business Email <span className="text-[#FF873D]">*</span>
           </label>
           <input
             id="email"
@@ -343,7 +343,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phoneNumber"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
             Phone Number
           </label>
@@ -369,9 +369,9 @@ export function ContactForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="enquiryType"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
-            Enquiry Type <span className="text-[#C87945]">*</span>
+            Enquiry Type <span className="text-[#FF873D]">*</span>
           </label>
           <div className="relative mt-2">
             <select
@@ -381,7 +381,7 @@ export function ContactForm() {
               value={enquiryType}
               onChange={(e) => setEnquiryType(e.target.value)}
               aria-invalid={Boolean(fieldErrors.enquiryType)}
-              className={`block h-[46px] w-full appearance-none rounded-[3px] border bg-[#0B0E10] py-2.5 pr-10 pl-4 text-sm text-[#F3F4F2] transition-colors focus:border-[#C87945] focus:outline-none ${fieldBorder(
+              className={`block h-[46px] w-full appearance-none rounded-[3px] border bg-[#0B0D10] py-2.5 pr-10 pl-4 text-sm text-[#F5F5F5] transition-colors focus:border-[#FF873D] focus:outline-none ${fieldBorder(
                 "enquiryType"
               )}`}
             >
@@ -395,7 +395,7 @@ export function ContactForm() {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#A8B0B5]"
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#A1A7B0]"
               aria-hidden="true"
             />
           </div>
@@ -411,9 +411,9 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="projectDescription"
-          className="tech-label text-[11px] text-[#A8B0B5]"
+          className="tech-label text-[11px] text-[#A1A7B0]"
         >
-          Project Description <span className="text-[#C87945]">*</span>
+          Project Description <span className="text-[#FF873D]">*</span>
         </label>
         <textarea
           id="projectDescription"
@@ -440,7 +440,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="estimatedQuantity"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
             Estimated Quantity
           </label>
@@ -458,7 +458,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="targetTimeline"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
             Target Timeline
           </label>
@@ -476,7 +476,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="budgetRange"
-            className="tech-label text-[11px] text-[#A8B0B5]"
+            className="tech-label text-[11px] text-[#A1A7B0]"
           >
             Budget Range
           </label>
@@ -486,7 +486,7 @@ export function ContactForm() {
               name="budgetRange"
               value={budgetRange}
               onChange={(e) => setBudgetRange(e.target.value)}
-              className={`block h-[46px] w-full appearance-none rounded-[3px] border bg-[#0B0E10] py-2.5 pr-10 pl-4 text-sm text-[#F3F4F2] transition-colors focus:border-[#C87945] focus:outline-none ${fieldBorder(
+              className={`block h-[46px] w-full appearance-none rounded-[3px] border bg-[#0B0D10] py-2.5 pr-10 pl-4 text-sm text-[#F5F5F5] transition-colors focus:border-[#FF873D] focus:outline-none ${fieldBorder(
                 "budgetRange"
               )}`}
             >
@@ -498,7 +498,7 @@ export function ContactForm() {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#A8B0B5]"
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#A1A7B0]"
               aria-hidden="true"
             />
           </div>
@@ -509,22 +509,22 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="attachment"
-          className="tech-label text-[11px] text-[#A8B0B5]"
+          className="tech-label text-[11px] text-[#A1A7B0]"
         >
           File Upload (Optional — PDF, ZIP, PNG, JPG, WEBP · Max{" "}
           {MAX_ATTACHMENT_BYTES / (1024 * 1024)} MB)
         </label>
         <div
-          className={`mt-2 flex flex-col gap-3 rounded-[3px] border border-dashed bg-[#0B0E10] p-4 sm:flex-row sm:items-center sm:justify-between ${fieldBorder(
+          className={`mt-2 flex flex-col gap-3 rounded-[3px] border border-dashed bg-[#0B0D10] p-4 sm:flex-row sm:items-center sm:justify-between ${fieldBorder(
             "attachment"
           )}`}
         >
-          <div className="flex items-center gap-3 text-sm text-[#A8B0B5]">
-            <Paperclip className="h-4 w-4 shrink-0 text-[#C87945]" />
+          <div className="flex items-center gap-3 text-sm text-[#A1A7B0]">
+            <Paperclip className="h-4 w-4 shrink-0 text-[#FF873D]" />
             {attachment ? (
-              <span className="truncate text-[#F3F4F2]">
+              <span className="truncate text-[#F5F5F5]">
                 {attachment.name}{" "}
-                <span className="text-xs text-[#768087]">
+                <span className="text-xs text-[#6E7682]">
                   ({(attachment.size / (1024 * 1024)).toFixed(2)} MB)
                 </span>
               </span>
@@ -545,7 +545,7 @@ export function ContactForm() {
             />
             <label
               htmlFor="attachment"
-              className="inline-flex min-h-[40px] cursor-pointer items-center rounded-[3px] border border-[#22292E] bg-[#171C20] px-3.5 text-xs font-medium uppercase tracking-[0.12em] text-[#F3F4F2] transition-colors hover:border-[#C87945]"
+              className="inline-flex min-h-[40px] cursor-pointer items-center rounded-[3px] border border-[#292E35] bg-[#151A22] px-3.5 text-xs font-medium uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors hover:border-[#FF873D]"
             >
               {attachment ? "Replace File" : "Select File"}
             </label>
@@ -557,7 +557,7 @@ export function ContactForm() {
                   setAttachment(null);
                   if (fileInputRef.current) fileInputRef.current.value = "";
                 }}
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[3px] border border-[#22292E] bg-[#171C20] text-[#A8B0B5] hover:border-red-500/60 hover:text-red-400"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[3px] border border-[#292E35] bg-[#151A22] text-[#A1A7B0] hover:border-red-500/60 hover:text-red-400"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -572,17 +572,17 @@ export function ContactForm() {
       </div>
 
       {/* 11. NDA Request + 12. Consent Checkbox */}
-      <div className="mt-6 space-y-3.5 border-t border-[#22292E] pt-6">
-        <label className="flex cursor-pointer items-start gap-3 text-sm text-[#A8B0B5]">
+      <div className="mt-6 space-y-3.5 border-t border-[#292E35] pt-6">
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-[#A1A7B0]">
           <input
             type="checkbox"
             name="ndaRequested"
             checked={ndaRequested}
             onChange={(e) => setNdaRequested(e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 accent-[#C87945]"
+            className="mt-1 h-4 w-4 shrink-0 accent-[#FF873D]"
           />
           <span>
-            <strong className="font-medium text-[#F3F4F2]">
+            <strong className="font-medium text-[#F5F5F5]">
               Request Mutual NDA
             </strong>{" "}
             — I would like to execute a Non-Disclosure Agreement before sharing
@@ -591,7 +591,7 @@ export function ContactForm() {
         </label>
 
         <div>
-          <label className="flex cursor-pointer items-start gap-3 text-sm text-[#A8B0B5]">
+          <label className="flex cursor-pointer items-start gap-3 text-sm text-[#A1A7B0]">
             <input
               type="checkbox"
               name="consentAccepted"
@@ -599,7 +599,7 @@ export function ContactForm() {
               checked={consentAccepted}
               onChange={(e) => setConsentAccepted(e.target.checked)}
               aria-invalid={Boolean(fieldErrors.consentAccepted)}
-              className="mt-1 h-4 w-4 shrink-0 accent-[#C87945]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#FF873D]"
             />
             <span>
               I consent to Cirvix Labs processing the information submitted in
@@ -607,11 +607,11 @@ export function ContactForm() {
               the{" "}
               <Link
                 href="/privacy"
-                className="text-[#C87945] underline underline-offset-4 hover:text-[#F3F4F2]"
+                className="text-[#FF873D] underline underline-offset-4 hover:text-[#F5F5F5]"
               >
                 Privacy Policy
               </Link>
-              . <span className="text-[#C87945]">*</span>
+              . <span className="text-[#FF873D]">*</span>
             </span>
           </label>
           {fieldErrors.consentAccepted && (
@@ -623,10 +623,10 @@ export function ContactForm() {
       </div>
 
       {/* Submit */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#22292E] pt-6">
-        <p className="text-xs text-[#768087]">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#292E35] pt-6">
+        <p className="text-xs text-[#6E7682]">
           Enquiries are routed to{" "}
-          <span className="text-[#A8B0B5]">sales@cirvixlabs.in</span>.
+          <span className="text-[#A1A7B0]">sales@cirvixlabs.in</span>.
         </p>
 
         <ActionButton

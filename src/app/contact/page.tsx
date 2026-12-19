@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import React, { Suspense } from "react";
 import {
   Mail,
@@ -31,35 +31,35 @@ export default function ContactPage() {
         description="Tell us what you are building and where you need engineering support. Share your requirements below or reach our team directly."
       />
 
-      <section className="bg-[#121619]">
+      <section className="bg-[#10141A]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="py-16 md:py-24">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               {/* Left Direct Contact Channels */}
               <aside className="space-y-5 lg:col-span-4">
-                <div className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6">
-                  <p className="tech-label text-[11px] text-[#C87945]">
+                <div className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6">
+                  <p className="tech-label text-[11px] text-[#FF873D]">
                     SALES &amp; PROJECT ENQUIRIES
                   </p>
                   <a
                     href={`mailto:${siteConfig.contact.salesEmail}`}
-                    className="mt-4 flex min-h-[44px] items-center gap-3 text-base font-medium text-[#F3F4F2] transition-colors hover:text-[#C87945]"
+                    className="mt-4 flex min-h-[44px] items-center gap-3 text-base font-medium text-[#F5F5F5] transition-colors hover:text-[#FF873D]"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#C87945]" />
+                    <Mail className="h-4 w-4 shrink-0 text-[#FF873D]" />
                     <span className="break-all">
                       {siteConfig.contact.salesEmail}
                     </span>
                   </a>
 
-                  <div className="mt-4 border-t border-[#22292E] pt-4">
-                    <p className="tech-label text-[10px] text-[#768087]">
+                  <div className="mt-4 border-t border-[#292E35] pt-4">
+                    <p className="tech-label text-[10px] text-[#6E7682]">
                       OFFICIAL BUSINESS EMAIL
                     </p>
                     <a
                       href={`mailto:${siteConfig.contact.officialEmail}`}
-                      className="mt-2 flex min-h-[36px] items-center gap-3 text-sm text-[#A8B0B5] transition-colors hover:text-[#F3F4F2]"
+                      className="mt-2 flex min-h-[36px] items-center gap-3 text-sm text-[#A1A7B0] transition-colors hover:text-[#F5F5F5]"
                     >
-                      <Mail className="h-4 w-4 shrink-0 text-[#768087]" />
+                      <Mail className="h-4 w-4 shrink-0 text-[#6E7682]" />
                       <span className="break-all">
                         {siteConfig.contact.officialEmail}
                       </span>
@@ -67,18 +67,18 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6">
-                  <p className="tech-label text-[11px] text-[#C87945]">
+                <div className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6">
+                  <p className="tech-label text-[11px] text-[#FF873D]">
                     PHONE &amp; WHATSAPP
                   </p>
                   <a
                     href={`tel:${siteConfig.contact.phoneHref}`}
-                    className="mt-4 flex min-h-[40px] items-center gap-3 text-base font-medium text-[#F3F4F2] transition-colors hover:text-[#C87945]"
+                    className="mt-4 flex min-h-[40px] items-center gap-3 text-base font-medium text-[#F5F5F5] transition-colors hover:text-[#FF873D]"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-[#C87945]" />
+                    <Phone className="h-4 w-4 shrink-0 text-[#FF873D]" />
                     <span>{siteConfig.contact.phoneDisplay}</span>
                   </a>
-                  <p className="mt-2 text-xs leading-relaxed text-[#A8B0B5]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#A1A7B0]">
                     Connect directly on WhatsApp for quick initial discussions.
                   </p>
                   <div className="mt-4">
@@ -89,45 +89,45 @@ export default function ContactPage() {
                       size="sm"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <MessageCircle className="h-3.5 w-3.5 text-[#C87945]" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[#FF873D]" />
                         Chat on WhatsApp
                       </span>
                     </ActionButton>
                   </div>
                 </div>
 
-                <div className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6">
-                  <p className="tech-label text-[11px] text-[#768087]">
+                <div className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6">
+                  <p className="tech-label text-[11px] text-[#6E7682]">
                     LOCATION &amp; SOCIAL
                   </p>
-                  <p className="mt-4 flex items-center gap-3 text-sm text-[#F3F4F2]">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#C87945]" />
+                  <p className="mt-4 flex items-center gap-3 text-sm text-[#F5F5F5]">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#FF873D]" />
                     <span>{siteConfig.contact.location}</span>
                   </p>
                   <a
                     href={siteConfig.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 flex min-h-[44px] items-center justify-between rounded-[3px] border border-[#22292E] bg-[#0B0E10] px-4 text-sm text-[#F3F4F2] transition-colors hover:border-[#C87945] hover:text-[#C87945]"
+                    className="mt-4 flex min-h-[44px] items-center justify-between rounded-[3px] border border-[#292E35] bg-[#0B0D10] px-4 text-sm text-[#F5F5F5] transition-colors hover:border-[#FF873D] hover:text-[#FF873D]"
                   >
                     <span className="inline-flex items-center gap-3">
-                      <Instagram className="h-4 w-4 text-[#C87945]" />
+                      <Instagram className="h-4 w-4 text-[#FF873D]" />
                       Instagram
                     </span>
-                    <span className="tech-label text-[10px] text-[#768087]">
+                    <span className="tech-label text-[10px] text-[#6E7682]">
                       @CIRVIXLABS
                     </span>
                   </a>
                 </div>
 
-                <div className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6">
-                  <div className="flex items-center gap-2.5 text-[#C87945]">
+                <div className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6">
+                  <div className="flex items-center gap-2.5 text-[#FF873D]">
                     <ShieldCheck className="h-4 w-4" />
                     <span className="tech-label text-[11px]">
                       CONFIDENTIALITY
                     </span>
                   </div>
-                  <p className="mt-3 text-xs leading-relaxed text-[#A8B0B5]">
+                  <p className="mt-3 text-xs leading-relaxed text-[#A1A7B0]">
                     Technical enquiries and uploaded documents are handled
                     confidentially. Select the NDA option in the form if you
                     require a mutual NDA prior to sharing detailed schematics.
@@ -139,7 +139,7 @@ export default function ContactPage() {
               <div className="lg:col-span-8">
                 <Suspense
                   fallback={
-                    <div className="h-[640px] rounded-[4px] border border-[#22292E] bg-[#171C20] p-8 text-sm text-[#A8B0B5]">
+                    <div className="h-[640px] rounded-[4px] border border-[#292E35] bg-[#151A22] p-8 text-sm text-[#A1A7B0]">
                       Loading enquiry form...
                     </div>
                   }

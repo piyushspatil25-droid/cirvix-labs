@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import type { ServiceItem } from "@/data/services";
@@ -38,8 +38,8 @@ export function ServiceIndex({ services }: ServiceIndexProps) {
   return (
     <aside className="hidden lg:col-span-4 lg:block">
       <div className="sticky top-28 space-y-6">
-        <div className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6">
-          <p className="tech-label text-[11px] text-[#768087]">
+        <div className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6">
+          <p className="tech-label text-[11px] text-[#6E7682]">
             SERVICE CATEGORIES
           </p>
           <nav aria-label="Services Index" className="mt-4 space-y-1">
@@ -51,14 +51,14 @@ export function ServiceIndex({ services }: ServiceIndexProps) {
                   href={`#${service.id}`}
                   className={`flex min-h-[44px] items-center justify-between gap-3 rounded-[3px] border px-3.5 py-2.5 text-sm transition-colors ${
                     isActive
-                      ? "border-[#C87945]/60 bg-[#C87945]/10 text-[#F3F4F2]"
-                      : "border-transparent text-[#A8B0B5] hover:border-[#22292E] hover:bg-[#0B0E10]/50 hover:text-[#F3F4F2]"
+                      ? "border-[#FF873D]/60 bg-[#FF873D]/10 text-[#F5F5F5]"
+                      : "border-transparent text-[#A1A7B0] hover:border-[#292E35] hover:bg-[#0B0D10]/50 hover:text-[#F5F5F5]"
                   }`}
                 >
                   <span className="font-medium">{service.title}</span>
                   <span
                     className={`tech-label shrink-0 text-[11px] ${
-                      isActive ? "text-[#C87945]" : "text-[#768087]"
+                      isActive ? "text-[#FF873D]" : "text-[#6E7682]"
                     }`}
                   >
                     {service.number}
@@ -69,11 +69,11 @@ export function ServiceIndex({ services }: ServiceIndexProps) {
           </nav>
         </div>
 
-        <div className="rounded-[4px] border border-[#22292E] bg-[#171C20] p-6">
-          <p className="tech-label text-[11px] text-[#C87945]">
+        <div className="rounded-[4px] border border-[#292E35] bg-[#151A22] p-6">
+          <p className="tech-label text-[11px] text-[#FF873D]">
             TECHNICAL ENQUIRY
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-[#A8B0B5]">
+          <p className="mt-3 text-sm leading-relaxed text-[#A1A7B0]">
             Share your requirements, block diagram, or target scope to discuss
             how Cirvix Labs can support your development schedule.
           </p>

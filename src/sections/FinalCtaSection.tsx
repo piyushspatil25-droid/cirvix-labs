@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { ActionButton } from "@/components/ActionButton";
 import { PillTag } from "@/components/SectionFrame";
 import { Reveal } from "@/components/Reveal";
@@ -7,33 +8,56 @@ export function FinalCtaSection() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="bg-[#0B0E10]"
+      className="relative overflow-hidden bg-[#0B0D10]"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="py-20 md:py-28">
-          <Reveal>
-            <div className="rounded-[4px] border border-[#22292E] border-t-2 border-t-[#C87945] bg-[#171C20] px-6 py-14 sm:px-12 md:py-16">
-              <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div className="max-w-2xl">
-                  <PillTag className="mb-4">INITIATE ENGINEERING</PillTag>
-                  <h2
-                    id="final-cta-heading"
-                    className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#F3F4F2] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
-                  >
-                    Have an Idea? Let&apos;s Engineer It.
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-[#A8B0B5] sm:text-lg">
-                    Tell us what you are building and where you need engineering
-                    support.
-                  </p>
-                </div>
+      {/* Full-width dark PCB macro visual with warm orange rim lighting */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <Image
+          src="/images/cta-pcb.jpg"
+          alt="Dark macro PCB traces illuminated with warm orange rim light"
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-75"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(95deg, rgba(11,13,16,0.95) 0%, rgba(11,13,16,0.82) 55%, rgba(11,13,16,0.58) 100%)",
+          }}
+        />
+      </div>
 
-                <div className="shrink-0">
-                  <ActionButton href="/contact" variant="primary">
-                    Start a Project
-                  </ActionButton>
-                </div>
-              </div>
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="py-24 md:py-32">
+          <Reveal className="max-w-3xl">
+            <PillTag className="mb-7">INITIATE HARDWARE DEVELOPMENT</PillTag>
+            <h2
+              id="final-cta-heading"
+              className="font-display font-bold uppercase tracking-[-0.04em] text-[#F5F5F5]"
+              style={{
+                fontSize: "clamp(2.5rem, 5.6vw, 4.5rem)",
+                lineHeight: 0.96,
+              }}
+            >
+              <span className="block">HAVE AN IDEA?</span>
+              <span className="block">
+                LET&apos;S <span className="text-[#FF873D]">ENGINEER IT.</span>
+              </span>
+            </h2>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#A1A7B0] sm:text-lg">
+              Tell us what you are building and where you need engineering
+              support.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <ActionButton href="/contact" variant="primary">
+                Start a Project
+              </ActionButton>
+              <ActionButton href="/services" variant="secondary">
+                Explore Capabilities
+              </ActionButton>
             </div>
           </Reveal>
         </div>

@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+﻿import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { ContactFormInput } from "./contactSchema";
 
 export interface MailAttachment {
@@ -56,15 +56,15 @@ function buildHtmlBody(
   attachmentName?: string
 ): string {
   const row = (label: string, value: string) =>
-    `<tr><td style="padding:8px 12px;border:1px solid #22292E;color:#A8B0B5;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">${label}</td><td style="padding:8px 12px;border:1px solid #22292E;color:#F3F4F2;font-size:14px;">${escapeHtml(
+    `<tr><td style="padding:8px 12px;border:1px solid #292E35;color:#A1A7B0;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">${label}</td><td style="padding:8px 12px;border:1px solid #292E35;color:#F5F5F5;font-size:14px;">${escapeHtml(
       value
     )}</td></tr>`;
 
   return `
-    <div style="background:#0B0E10;color:#F3F4F2;padding:24px;font-family:Inter,Arial,sans-serif;">
-      <h2 style="margin:0 0 6px;color:#C87945;letter-spacing:0.04em;">CIRVIX LABS — NEW RFQ / PROJECT ENQUIRY</h2>
-      <p style="margin:0 0 18px;color:#A8B0B5;font-size:12px;">Routed for sales@cirvixlabs.in</p>
-      <table style="width:100%;border-collapse:collapse;background:#171C20;">
+    <div style="background:#0B0D10;color:#F5F5F5;padding:24px;font-family:Inter,Arial,sans-serif;">
+      <h2 style="margin:0 0 6px;color:#FF873D;letter-spacing:0.04em;">CIRVIX LABS — NEW RFQ / PROJECT ENQUIRY</h2>
+      <p style="margin:0 0 18px;color:#A1A7B0;font-size:12px;">Routed for sales@cirvixlabs.in</p>
+      <table style="width:100%;border-collapse:collapse;background:#151A22;">
         ${row("Full Name", data.fullName)}
         ${row("Company / Organisation", data.company || "Not provided")}
         ${row("Business Email", data.email)}
@@ -77,8 +77,8 @@ function buildHtmlBody(
         ${row("Consent Confirmed", data.consentAccepted ? "Yes" : "No")}
         ${row("Attachment", attachmentName || "None")}
       </table>
-      <h3 style="margin:20px 0 8px;color:#F3F4F2;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;">Project Description</h3>
-      <p style="margin:0;padding:12px;background:#171C20;border:1px solid #22292E;white-space:pre-wrap;color:#A8B0B5;font-size:14px;">${escapeHtml(
+      <h3 style="margin:20px 0 8px;color:#F5F5F5;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;">Project Description</h3>
+      <p style="margin:0;padding:12px;background:#151A22;border:1px solid #292E35;white-space:pre-wrap;color:#A1A7B0;font-size:14px;">${escapeHtml(
         data.projectDescription
       )}</p>
     </div>

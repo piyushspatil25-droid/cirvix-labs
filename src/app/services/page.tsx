@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import React from "react";
 import { servicesData } from "@/data/services";
 import { siteConfig } from "@/data/site";
@@ -57,7 +57,7 @@ export default function ServicesPage() {
         }
       />
 
-      <section className="border-b border-[#22292E] bg-[#121619]">
+      <section className="bg-[#10141A]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="py-16 md:py-24">
             {/* Mobile quick-jump pills */}
@@ -66,9 +66,9 @@ export default function ServicesPage() {
                 <a
                   key={service.id}
                   href={`#${service.id}`}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[3px] border border-[#22292E] bg-[#171C20] px-3.5 text-xs font-medium text-[#A8B0B5] hover:border-[#C87945] hover:text-[#F3F4F2]"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[3px] border border-[#292E35] bg-[#151A22] px-3.5 text-xs font-medium text-[#A1A7B0] hover:border-[#FF873D] hover:text-[#F5F5F5]"
                 >
-                  <span className="font-mono-tech text-[#C87945]">
+                  <span className="font-mono-tech text-[#FF873D]">
                     {service.number}
                   </span>
                   <span>{service.shortTitle}</span>
@@ -84,33 +84,33 @@ export default function ServicesPage() {
                   <Reveal key={service.id}>
                     <article
                       id={service.id}
-                      className="scroll-mt-28 rounded-[4px] border border-[#22292E] bg-[#171C20] p-6 sm:p-9"
+                      className="scroll-mt-28 rounded-[4px] border border-[#292E35] bg-[#151A22] p-6 sm:p-9"
                     >
-                      <div className="border-b border-[#22292E] pb-5">
-                        <span className="tech-label text-[#C87945]">
+                      <div className="border-b border-[#292E35] pb-5">
+                        <span className="tech-label text-[#FF873D]">
                           SERVICE {service.number}
                         </span>
-                        <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3F4F2] sm:text-3xl">
+                        <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
                           {service.title}
                         </h2>
-                        <p className="mt-3 text-base leading-relaxed text-[#A8B0B5]">
+                        <p className="mt-3 text-base leading-relaxed text-[#A1A7B0]">
                           {service.overview}
                         </p>
                       </div>
 
                       <div className="mt-7 grid grid-cols-1 gap-8 md:grid-cols-2">
                         <div>
-                          <h3 className="tech-label text-[11px] text-[#F3F4F2]">
+                          <h3 className="tech-label text-[11px] text-[#F5F5F5]">
                             CAPABILITIES
                           </h3>
                           <ul className="mt-4 space-y-2.5">
                             {service.capabilities.map((cap) => (
                               <li
                                 key={cap}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A8B0B5]"
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A1A7B0]"
                               >
                                 <span
-                                  className="mt-2 h-1 w-1 shrink-0 bg-[#C87945]"
+                                  className="mt-2 h-1 w-1 shrink-0 bg-[#FF873D]"
                                   aria-hidden="true"
                                 />
                                 <span>{cap}</span>
@@ -120,17 +120,17 @@ export default function ServicesPage() {
                         </div>
 
                         <div>
-                          <h3 className="tech-label text-[11px] text-[#F3F4F2]">
+                          <h3 className="tech-label text-[11px] text-[#F5F5F5]">
                             TYPICAL DELIVERABLES
                           </h3>
                           <ul className="mt-4 space-y-2.5">
                             {service.deliverables.map((del) => (
                               <li
                                 key={del}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A8B0B5]"
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A1A7B0]"
                               >
                                 <span
-                                  className="mt-2 h-1 w-1 shrink-0 bg-[#768087]"
+                                  className="mt-2 h-1 w-1 shrink-0 bg-[#6E7682]"
                                   aria-hidden="true"
                                 />
                                 <span>{del}</span>
@@ -141,16 +141,16 @@ export default function ServicesPage() {
                       </div>
 
                       {service.scopeNote && (
-                        <div className="mt-7 rounded-[3px] border border-[#22292E] bg-[#0B0E10]/70 px-4 py-3 text-xs leading-relaxed text-[#A8B0B5]">
-                          <span className="tech-label mr-2 text-[10px] text-[#C87945]">
+                        <div className="mt-7 rounded-[3px] border border-[#292E35] bg-[#0B0D10]/70 px-4 py-3 text-xs leading-relaxed text-[#A1A7B0]">
+                          <span className="tech-label mr-2 text-[10px] text-[#FF873D]">
                             SCOPE NOTE:
                           </span>
                           {service.scopeNote}
                         </div>
                       )}
 
-                      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#22292E] pt-6">
-                        <span className="text-xs text-[#768087]">
+                      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#292E35] pt-6">
+                        <span className="text-xs text-[#6E7682]">
                           Discuss technical scope for {service.shortTitle}
                         </span>
                         <ActionButton

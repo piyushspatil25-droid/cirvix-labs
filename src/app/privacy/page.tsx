@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import React from "react";
 import { PageHero } from "@/components/PageHero";
 import { siteConfig } from "@/data/site";
@@ -19,19 +19,19 @@ export default function PrivacyPolicyPage() {
         description="How Cirvix Labs collects, uses, and protects information submitted through our website and quotation enquiry forms."
       />
 
-      <section className="bg-[#121619]">
+      <section className="bg-[#10141A]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="py-16 md:py-24">
-            <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#A8B0B5] sm:text-base">
-              <div className="rounded-[3px] border border-[#C87945]/40 bg-[#171C20] p-4 text-xs text-[#F3F4F2]">
-                <strong className="text-[#C87945]">Draft for Review:</strong>{" "}
+            <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-[#A1A7B0] sm:text-base">
+              <div className="rounded-[3px] border border-[#FF873D]/40 bg-[#151A22] p-4 text-xs text-[#F5F5F5]">
+                <strong className="text-[#FF873D]">Draft for Review:</strong>{" "}
                 No legal entity registration number or street office address has
                 been added. Please review with legal counsel and confirm final
                 wording before formal publication.
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
                   1. Information Collected
                 </h2>
                 <p className="mt-3">
@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
                   2. Purpose of Processing
                 </h2>
                 <p className="mt-3">
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
                   3. Technical Files &amp; Confidentiality
                 </h2>
                 <p className="mt-3">
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#F3F4F2]">
+                <h2 className="font-display text-xl font-semibold text-[#F5F5F5]">
                   4. Contact
                 </h2>
                 <p className="mt-3">
@@ -77,14 +77,14 @@ export default function PrivacyPolicyPage() {
                   requests, contact{" "}
                   <a
                     href={`mailto:${siteConfig.contact.officialEmail}`}
-                    className="text-[#C87945] underline underline-offset-4"
+                    className="text-[#FF873D] underline underline-offset-4"
                   >
                     {siteConfig.contact.officialEmail}
                   </a>{" "}
                   or{" "}
                   <a
                     href={`mailto:${siteConfig.contact.salesEmail}`}
-                    className="text-[#C87945] underline underline-offset-4"
+                    className="text-[#FF873D] underline underline-offset-4"
                   >
                     {siteConfig.contact.salesEmail}
                   </a>

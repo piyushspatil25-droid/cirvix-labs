@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -30,7 +30,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0E10",
+  themeColor: "#0B0D10",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/about-workstation.jpg",
+        url: "/images/hero-pcb.jpg",
         width: 1200,
         height: 630,
         alt: "Cirvix Labs — Electronics Product Engineering & Manufacturing Solutions",
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cirvix Labs — Engineering Electronics. Enabling Innovation.",
     description: siteConfig.description,
-    images: ["/images/about-workstation.jpg"],
+    images: ["/images/hero-pcb.jpg"],
   },
   robots: {
     index: true,
@@ -130,10 +130,10 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#0B0E10] text-[#F3F4F2] antialiased">
+      <body className="min-h-screen bg-[#0B0D10] text-[#F5F5F5] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-[2px] focus:bg-[#C87945] focus:px-4 py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#0B0E10]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-[2px] focus:bg-[#FF873D] focus:px-4 py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#0B0D10]"
         >
           Skip to main content
         </a>
